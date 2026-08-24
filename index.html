@@ -1,0 +1,2076 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alchemy: Seventy Core Ideas</title>
+<meta name="description" content="Seventy operating ideas from Rory Sutherland's Alchemy, his lectures and his talks, with the practical meaning of each and the conventional move it replaces.">
+<meta property="og:title" content="Alchemy: Seventy Core Ideas">
+<meta property="og:description" content="Seventy operating ideas from Rory Sutherland's Alchemy, his lectures and his talks, with the practical meaning of each and the conventional move it replaces.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#FBFAF8">
+<script>
+/* set the theme before first paint to avoid a flash */
+(function(){try{var t=JSON.parse(localStorage.getItem('alchemy:theme'));
+if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');
+document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/doc.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="sitebar">
+  <button class="iconbtn" id="indexToggle" type="button" aria-label="Toggle index" aria-expanded="false" title="Index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="mark" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#171613"/><g fill="none" stroke="#C79A55" stroke-width="3.2" stroke-linejoin="round"><circle cx="32" cy="32" r="21.5"/><path d="M32 10.8 50.4 42.6H13.6Z"/></g><circle cx="32" cy="34.2" r="3.3" fill="#C79A55"/></svg>
+    <span class="mark-text">Alchemy</span>
+  </a>
+  <span class="mark-sub">70 ideas</span>
+  <nav class="sitenav">
+    <a href="index.html" aria-current="page">Reference</a>
+    <a href="study.html">Study deck</a>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Document index">
+    <div class="brand">
+      <div class="eyebrow">Reference document</div>
+      <div class="brand-title">Alchemy</div>
+      <p class="brand-sub">Seventy core ideas from Rory Sutherland's book, lectures and talks.</p>
+    </div>
+    <div class="filter-wrap">
+      <input id="filter" type="search" placeholder="Filter ideas" aria-label="Filter ideas">
+      <div class="filter-count" id="filterCount">70 ideas</div>
+    </div>
+    <nav aria-label="Ideas">
+      <div class="nav-group">
+<a class="nav-section" href="#psycho-logic"><span class="nav-roman">I</span><span>Psycho-Logic and the Limits of Reason</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-1" data-target="idea-1"><span class="nav-num">01</span><span class="nav-text">Rational problems can have psychological solutions</span></a></li>
+<li><a class="nav-item" href="#idea-2" data-target="idea-2"><span class="nav-num">02</span><span class="nav-text">Psycho-logic: behavior has a hidden logic of its own</span></a></li>
+<li><a class="nav-item" href="#idea-3" data-target="idea-3"><span class="nav-num">03</span><span class="nav-text">The opposite of a good idea can also be a good idea</span></a></li>
+<li><a class="nav-item" href="#idea-4" data-target="idea-4"><span class="nav-num">04</span><span class="nav-text">It does not pay to be logical if everyone else is being logical</span></a></li>
+<li><a class="nav-item" href="#idea-5" data-target="idea-5"><span class="nav-num">05</span><span class="nav-text">We decide first and explain afterwards</span></a></li>
+<li><a class="nav-item" href="#idea-6" data-target="idea-6"><span class="nav-num">06</span><span class="nav-text">Economics models a human being who does not exist</span></a></li>
+<li><a class="nav-item" href="#idea-7" data-target="idea-7"><span class="nav-num">07</span><span class="nav-text">We measure what is easy to measure, not what matters</span></a></li>
+<li><a class="nav-item" href="#idea-8" data-target="idea-8"><span class="nav-num">08</span><span class="nav-text">Efficiency and value are not the same thing</span></a></li>
+<li><a class="nav-item" href="#idea-9" data-target="idea-9"><span class="nav-num">09</span><span class="nav-text">Optimizing one number damages the system around it</span></a></li>
+<li><a class="nav-item" href="#idea-10" data-target="idea-10"><span class="nav-num">10</span><span class="nav-text">If the logical answer worked, someone would already have used it</span></a></li>
+</ul></div>
+<div class="nav-group">
+<a class="nav-section" href="#signalling"><span class="nav-roman">II</span><span>Signaling, Cost and Trust</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-11" data-target="idea-11"><span class="nav-num">11</span><span class="nav-text">Costly signaling: the expense is the message</span></a></li>
+<li><a class="nav-item" href="#idea-12" data-target="idea-12"><span class="nav-num">12</span><span class="nav-text">Advertising works as a demonstration of commitment</span></a></li>
+<li><a class="nav-item" href="#idea-13" data-target="idea-13"><span class="nav-num">13</span><span class="nav-text">Creativity is expensive, and that is part of the point</span></a></li>
+<li><a class="nav-item" href="#idea-14" data-target="idea-14"><span class="nav-num">14</span><span class="nav-text">Trust requires something at stake</span></a></li>
+<li><a class="nav-item" href="#idea-15" data-target="idea-15"><span class="nav-num">15</span><span class="nav-text">Efficiency destroys the value of a signal</span></a></li>
+<li><a class="nav-item" href="#idea-16" data-target="idea-16"><span class="nav-num">16</span><span class="nav-text">Brands are risk-reduction devices</span></a></li>
+<li><a class="nav-item" href="#idea-17" data-target="idea-17"><span class="nav-num">17</span><span class="nav-text">Consistency and boredom are underrated brand assets</span></a></li>
+<li><a class="nav-item" href="#idea-18" data-target="idea-18"><span class="nav-num">18</span><span class="nav-text">Visible effort is a form of communication</span></a></li>
+<li><a class="nav-item" href="#idea-19" data-target="idea-19"><span class="nav-num">19</span><span class="nav-text">Reputation systems moved trust, they did not remove it</span></a></li>
+<li><a class="nav-item" href="#idea-20" data-target="idea-20"><span class="nav-num">20</span><span class="nav-text">Make the seller's cost legible</span></a></li>
+</ul></div>
+<div class="nav-group">
+<a class="nav-section" href="#perception"><span class="nav-roman">III</span><span>Perception, Framing and Context</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-21" data-target="idea-21"><span class="nav-num">21</span><span class="nav-text">We do not experience reality, we experience a model of it</span></a></li>
+<li><a class="nav-item" href="#idea-22" data-target="idea-22"><span class="nav-num">22</span><span class="nav-text">Reframing is usually cheaper than fixing</span></a></li>
+<li><a class="nav-item" href="#idea-23" data-target="idea-23"><span class="nav-num">23</span><span class="nav-text">Context makes the same object into different products</span></a></li>
+<li><a class="nav-item" href="#idea-24" data-target="idea-24"><span class="nav-num">24</span><span class="nav-text">Uncertainty hurts more than delay</span></a></li>
+<li><a class="nav-item" href="#idea-25" data-target="idea-25"><span class="nav-num">25</span><span class="nav-text">Anchors set what counts as reasonable</span></a></li>
+<li><a class="nav-item" href="#idea-26" data-target="idea-26"><span class="nav-num">26</span><span class="nav-text">Losses loom larger than equivalent gains</span></a></li>
+<li><a class="nav-item" href="#idea-27" data-target="idea-27"><span class="nav-num">27</span><span class="nav-text">Placebos create real value</span></a></li>
+<li><a class="nav-item" href="#idea-28" data-target="idea-28"><span class="nav-num">28</span><span class="nav-text">Expectation changes the experience itself</span></a></li>
+<li><a class="nav-item" href="#idea-29" data-target="idea-29"><span class="nav-num">29</span><span class="nav-text">Naming is an act of engineering</span></a></li>
+<li><a class="nav-item" href="#idea-30" data-target="idea-30"><span class="nav-num">30</span><span class="nav-text">The unit you quote changes the decision</span></a></li>
+</ul></div>
+<div class="nav-group">
+<a class="nav-section" href="#value"><span class="nav-roman">IV</span><span>Creating Value Without Changing the Product</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-31" data-target="idea-31"><span class="nav-num">31</span><span class="nav-text">Alchemy: value created in the mind rather than the factory</span></a></li>
+<li><a class="nav-item" href="#idea-32" data-target="idea-32"><span class="nav-num">32</span><span class="nav-text">Psychological moonshots</span></a></li>
+<li><a class="nav-item" href="#idea-33" data-target="idea-33"><span class="nav-num">33</span><span class="nav-text">Solve for meaning, not only for function</span></a></li>
+<li><a class="nav-item" href="#idea-34" data-target="idea-34"><span class="nav-num">34</span><span class="nav-text">Small changes can have disproportionate effects</span></a></li>
+<li><a class="nav-item" href="#idea-35" data-target="idea-35"><span class="nav-num">35</span><span class="nav-text">Ritual and ceremony are value, not waste</span></a></li>
+<li><a class="nav-item" href="#idea-36" data-target="idea-36"><span class="nav-num">36</span><span class="nav-text">Effort and difficulty raise perceived worth</span></a></li>
+<li><a class="nav-item" href="#idea-37" data-target="idea-37"><span class="nav-num">37</span><span class="nav-text">Design the ending</span></a></li>
+<li><a class="nav-item" href="#idea-38" data-target="idea-38"><span class="nav-num">38</span><span class="nav-text">Design for the worst case, not the average case</span></a></li>
+<li><a class="nav-item" href="#idea-39" data-target="idea-39"><span class="nav-num">39</span><span class="nav-text">Sequence and bundle deliberately</span></a></li>
+<li><a class="nav-item" href="#idea-40" data-target="idea-40"><span class="nav-num">40</span><span class="nav-text">People satisfice and avoid regret</span></a></li>
+</ul></div>
+<div class="nav-group">
+<a class="nav-section" href="#discovery"><span class="nav-roman">V</span><span>Discovery, Experimentation and Evidence</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-41" data-target="idea-41"><span class="nav-num">41</span><span class="nav-text">Test the things that sound stupid</span></a></li>
+<li><a class="nav-item" href="#idea-42" data-target="idea-42"><span class="nav-num">42</span><span class="nav-text">Serendipity requires slack and tolerance for waste</span></a></li>
+<li><a class="nav-item" href="#idea-43" data-target="idea-43"><span class="nav-num">43</span><span class="nav-text">Tinkering beats deduction</span></a></li>
+<li><a class="nav-item" href="#idea-44" data-target="idea-44"><span class="nav-num">44</span><span class="nav-text">Cheap experiments beat expensive certainty</span></a></li>
+<li><a class="nav-item" href="#idea-45" data-target="idea-45"><span class="nav-num">45</span><span class="nav-text">Averages hide the mechanism</span></a></li>
+<li><a class="nav-item" href="#idea-46" data-target="idea-46"><span class="nav-num">46</span><span class="nav-text">Ask what would have to be true</span></a></li>
+<li><a class="nav-item" href="#idea-47" data-target="idea-47"><span class="nav-num">47</span><span class="nav-text">Testing only checks the ideas you already had</span></a></li>
+<li><a class="nav-item" href="#idea-48" data-target="idea-48"><span class="nav-num">48</span><span class="nav-text">Stated preference is not revealed preference</span></a></li>
+<li><a class="nav-item" href="#idea-49" data-target="idea-49"><span class="nav-num">49</span><span class="nav-text">People cannot reliably explain their own behavior</span></a></li>
+<li><a class="nav-item" href="#idea-50" data-target="idea-50"><span class="nav-num">50</span><span class="nav-text">Look for the problem behind the problem</span></a></li>
+</ul></div>
+<div class="nav-group">
+<a class="nav-section" href="#behavior"><span class="nav-roman">VI</span><span>Behavior Change and Persuasion</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-51" data-target="idea-51"><span class="nav-num">51</span><span class="nav-text">Persuasion is rarely argument</span></a></li>
+<li><a class="nav-item" href="#idea-52" data-target="idea-52"><span class="nav-num">52</span><span class="nav-text">Remove friction before adding motivation</span></a></li>
+<li><a class="nav-item" href="#idea-53" data-target="idea-53"><span class="nav-num">53</span><span class="nav-text">Defaults do most of the work</span></a></li>
+<li><a class="nav-item" href="#idea-54" data-target="idea-54"><span class="nav-num">54</span><span class="nav-text">People copy people</span></a></li>
+<li><a class="nav-item" href="#idea-55" data-target="idea-55"><span class="nav-num">55</span><span class="nav-text">Reciprocity creates obligation</span></a></li>
+<li><a class="nav-item" href="#idea-56" data-target="idea-56"><span class="nav-num">56</span><span class="nav-text">Comparison sets and decoys shape choice</span></a></li>
+<li><a class="nav-item" href="#idea-57" data-target="idea-57"><span class="nav-num">57</span><span class="nav-text">A reason, even a weak one, increases compliance</span></a></li>
+<li><a class="nav-item" href="#idea-58" data-target="idea-58"><span class="nav-num">58</span><span class="nav-text">Make it easy, attractive, social and timely</span></a></li>
+<li><a class="nav-item" href="#idea-59" data-target="idea-59"><span class="nav-num">59</span><span class="nav-text">Emotions are decision shortcuts, not noise</span></a></li>
+<li><a class="nav-item" href="#idea-60" data-target="idea-60"><span class="nav-num">60</span><span class="nav-text">Make the invisible visible</span></a></li>
+</ul></div>
+<div class="nav-group">
+<a class="nav-section" href="#organizations"><span class="nav-roman">VII</span><span>Organizations, Incentives and Strategic Practice</span></a>
+<ul class="nav-list">
+<li><a class="nav-item" href="#idea-61" data-target="idea-61"><span class="nav-num">61</span><span class="nav-text">Demanding good reasons produces worse outcomes</span></a></li>
+<li><a class="nav-item" href="#idea-62" data-target="idea-62"><span class="nav-num">62</span><span class="nav-text">Defensive decision-making produces safe mediocrity</span></a></li>
+<li><a class="nav-item" href="#idea-63" data-target="idea-63"><span class="nav-num">63</span><span class="nav-text">Nobody gets fired for the spreadsheet-approved option</span></a></li>
+<li><a class="nav-item" href="#idea-64" data-target="idea-64"><span class="nav-num">64</span><span class="nav-text">Every organization needs a licensed deviant</span></a></li>
+<li><a class="nav-item" href="#idea-65" data-target="idea-65"><span class="nav-num">65</span><span class="nav-text">Match the solution to the level of the problem</span></a></li>
+<li><a class="nav-item" href="#idea-66" data-target="idea-66"><span class="nav-num">66</span><span class="nav-text">Distinctiveness is worth more than marginal superiority</span></a></li>
+<li><a class="nav-item" href="#idea-67" data-target="idea-67"><span class="nav-num">67</span><span class="nav-text">Beware the local maximum</span></a></li>
+<li><a class="nav-item" href="#idea-68" data-target="idea-68"><span class="nav-num">68</span><span class="nav-text">Run a portfolio of small bets</span></a></li>
+<li><a class="nav-item" href="#idea-69" data-target="idea-69"><span class="nav-num">69</span><span class="nav-text">Judge the process, not only the outcome</span></a></li>
+<li><a class="nav-item" href="#idea-70" data-target="idea-70"><span class="nav-num">70</span><span class="nav-text">Keep a discovery budget for what you cannot yet justify</span></a></li>
+</ul></div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="wrap">
+      <header class="masthead">
+        <div class="mast-eyebrow">Practitioner reference &middot; Behavioral strategy</div>
+        <h1 class="mast-title">The <em>alchemy</em><br>of value</h1>
+        <p class="mast-standfirst">Seventy operating ideas drawn from Rory Sutherland's <i>Alchemy</i>, together with the arguments he develops in his lectures, seminars and talks. Each idea is stated plainly, explained, and paired with the conventional move it is meant to replace.</p>
+        <div class="mast-meta">
+          <div class="meta-cell"><div class="meta-k">Ideas</div><div class="meta-v">70</div></div>
+          <div class="meta-cell"><div class="meta-k">Sections</div><div class="meta-v">7</div></div>
+          <div class="meta-cell"><div class="meta-k">Review</div><div class="meta-v"><a href="study.html">Study deck</a></div></div>
+        </div>
+        <div class="preface">
+          <p>The central claim running through all of this is short. Value is not a property of objects. It is produced in the mind of the person encountering them, which means it can be created, destroyed or transferred without touching the object at all. Most organizations are structured to ignore this, because the levers involved cannot be justified in advance and do not appear on a cost line.</p>
+          <p>The document is organized in seven parts, moving from the underlying argument about human reasoning through to the organizational conditions required to act on any of it. Each entry gives the idea, what it means, how it is applied, and the two-column contrast between the default response and the alternative. The wording throughout is a paraphrase written for working use rather than a reproduction of the source text.</p>
+        </div>
+      </header>
+
+      
+<section class="section" id="psycho-logic">
+  <header class="section-head">
+    <div class="section-roman">I</div>
+    <h2 class="section-title">Psycho-Logic and the Limits of Reason</h2>
+    <p class="section-intro">The foundation of Sutherland's argument. Human decisions follow a logic of their own, and the failure to see it causes organizations to spend heavily on the wrong problem.</p>
+  </header>
+
+  <article class="idea" id="idea-1" tabindex="-1">
+    <div class="idea-num">01</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Rational problems can have psychological solutions</h3>
+      <p class="idea-essence">A problem stated in engineering terms does not have to be answered with engineering.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The standing example is the Eurostar route to Paris. The proposed fix was to spend a very large sum shortening the journey by around forty minutes. Sutherland's counter was that a fraction of that money spent on better food, faster connectivity and attentive service would have made passengers wish the trip were longer. The problem got defined as speed because speed is measurable, not because speed was the thing people actually disliked.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Before funding a technical fix, write down the emotional complaint underneath it. Then ask what would make people stop minding the thing you were about to spend money removing.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Reduce the objective size of the problem.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Reduce how much the problem is minded.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-2" tabindex="-1">
+    <div class="idea-num">02</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Psycho-logic: behavior has a hidden logic of its own</h3>
+      <p class="idea-essence">Behavior that looks irrational usually solves a problem the observer has not noticed.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>People do not act at random. They act on rules shaped by evolution, social risk, uncertainty and reputation, none of which appear in a standard economic model. What looks like an error from the outside is often a sensible answer to a risk the outside view has priced at zero.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>When customers behave the wrong way, assume they are optimizing for something you have not identified yet: risk of embarrassment, fear of regret, or the need to justify the choice to somebody else.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Correct the irrational customer.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Find the hidden problem the behavior solves.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-3" tabindex="-1">
+    <div class="idea-num">03</div>
+    <div class="idea-body">
+      <h3 class="idea-title">The opposite of a good idea can also be a good idea</h3>
+      <p class="idea-essence">In psychology, unlike physics, two contradictory approaches can both be correct.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Butter succeeds by being natural, margarine succeeds by being healthy. A brand can win by being the cheapest or by being the most expensive. Because value sits in perception rather than in physics, there is rarely a single right answer that everyone should converge on.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>When a competitor has claimed a position, test the inverse rather than a marginally better version of theirs. Contradiction is a strategy, not a mistake.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Do the same thing, slightly better.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Do the opposite thing, credibly.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-4" tabindex="-1">
+    <div class="idea-num">04</div>
+    <div class="idea-body">
+      <h3 class="idea-title">It does not pay to be logical if everyone else is being logical</h3>
+      <p class="idea-essence">Rational analysis is a commodity, so it delivers everybody to the same crowded answer.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Four companies with similar data, similar advisors and similar reasoning arrive at similar strategies, then compete the advantage away. The edge comes from where you choose to look, not from how carefully you calculate once you are already looking there.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Assume the logical answer is already priced in by competitors. Reserve a defined share of budget for directions their analysis would rule out on principle.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Optimize inside the accepted frame.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Change the frame everyone else is optimizing inside.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-5" tabindex="-1">
+    <div class="idea-num">05</div>
+    <div class="idea-body">
+      <h3 class="idea-title">We decide first and explain afterwards</h3>
+      <p class="idea-essence">Stated reasons are commentary on a decision, not the cause of it.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The conscious mind largely works as a press office. It produces an acceptable account of a choice that was already made on emotional and social grounds. This is why answers to "why did you buy it" are unreliable, and why so many business cases are written after the decision has effectively been taken.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Supply the emotional pull and the rational justification as separate jobs. People need permission to buy as much as they need desire to buy.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Win the argument.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Create the feeling, then hand over a defensible reason.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-6" tabindex="-1">
+    <div class="idea-num">06</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Economics models a human being who does not exist</h3>
+      <p class="idea-essence">The model person maximizes utility with full information. Nobody you will ever sell to does this.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Standard economic reasoning treats people as consistent, informed and self-interested calculators. Real people are inconsistent across contexts, work from tiny samples of information, and care enormously about how a choice will look to others. A plan built on the model person fails against the real one.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Treat the economic case as one input, not as the answer. Ask separately what the choice signals, what it risks socially, and how it will be remembered.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Assume a rational buyer and price accordingly.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Assume a social, uncertain, reputation-aware buyer and design accordingly.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-7" tabindex="-1">
+    <div class="idea-num">07</div>
+    <div class="idea-body">
+      <h3 class="idea-title">We measure what is easy to measure, not what matters</h3>
+      <p class="idea-essence">The streetlight problem: attention goes where the data already is.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Speed, price and volume are easy to count. Trust, reassurance, status and enjoyment are not. Because organizations act on what they can put in a spreadsheet, the countable factors get all the investment while the decisive ones go unmanaged. Measurement quietly rewrites strategy.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>For every scorecard, list the two or three forces you know matter but are not on it. Assign someone to own them even without a clean number.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Manage what appears in the report.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Name the unmeasured forces and manage them deliberately.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-8" tabindex="-1">
+    <div class="idea-num">08</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Efficiency and value are not the same thing</h3>
+      <p class="idea-essence">Removing cost frequently removes the thing people were actually paying for.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Efficiency programs strip out slack, staff, packaging, ceremony and human contact. Each of those items looked like waste on the cost line and was, in fact, carrying meaning. The savings are visible and immediate. The damage is invisible and delayed, which is exactly why the trade keeps being made.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Before cutting a cost, ask what job it was doing that nobody wrote down. Test the cut in one region before rolling it out everywhere.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Cut anything that does not appear to produce output.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Identify which apparent waste is doing psychological work.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-9" tabindex="-1">
+    <div class="idea-num">09</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Optimizing one number damages the system around it</h3>
+      <p class="idea-essence">Single-metric targets create local wins and system-level losses.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A call center optimized for handling time produces shorter calls and worse outcomes. A supply chain optimized for cost produces fragility. Because the target is measured and the side effects are not, the damage accumulates without ever showing up in the report that authorized it.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Pair every efficiency target with a counterweight metric that would deteriorate first if the target were pursued too hard.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Set a target and drive toward it.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Set a target and a tripwire that tells you when it is eating something else.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-10" tabindex="-1">
+    <div class="idea-num">10</div>
+    <div class="idea-body">
+      <h3 class="idea-title">If the logical answer worked, someone would already have used it</h3>
+      <p class="idea-essence">Obvious solutions to persistent problems have usually been tried and found insufficient.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Long-running problems tend to survive precisely because they resist the obvious approach. If a market has an unmet need and a straightforward fix, the fix is generally already there. What remains is the class of problem where the sensible move fails and only an unexpected one works.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Treat a persistent problem as evidence that the answer lies outside the accepted solution space. Start the search where the reasonable people stopped looking.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Apply the standard remedy more forcefully.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Assume the standard remedy is the reason the problem persists.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="signalling">
+  <header class="section-head">
+    <div class="section-roman">II</div>
+    <h2 class="section-title">Signaling, Cost and Trust</h2>
+    <p class="section-intro">Why expense, inefficiency and visible effort carry information that cheap talk cannot. This is the biological backbone of Sutherland's defense of advertising and brands.</p>
+  </header>
+
+  <article class="idea" id="idea-11" tabindex="-1">
+    <div class="idea-num">11</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Costly signaling: the expense is the message</h3>
+      <p class="idea-essence">A claim is believable in proportion to what it would cost you to make it falsely.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Anyone can say they are committed. Only someone genuinely committed will spend heavily, publicly and irreversibly. The cost is not a side effect of the communication, it is the content of it. Cheap claims are ignored because they can be made by anyone, including those with nothing behind them.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>When you need to be believed, make the commitment expensive to fake: long guarantees, public promises, visible investment, contracts that hurt if you fail.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>State the claim more clearly.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Make the claim costly enough to be worth believing.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-12" tabindex="-1">
+    <div class="idea-num">12</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Advertising works as a demonstration of commitment</h3>
+      <p class="idea-essence">Expensive advertising says the advertiser expects to be around long enough to recover the cost.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Much of advertising's effect is not the information in the message but the fact that the message was affordable. A company that buys a national campaign is showing it expects repeat business, which means it expects the product to be good. A fly-by-night operator cannot make that bet.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Judge brand spend partly by what its scale communicates, not only by attributable response. Cheap, hyper-targeted messaging saves money and forfeits the signal.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Buy the cheapest possible attention.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Buy attention in a form that visibly cost something.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-13" tabindex="-1">
+    <div class="idea-num">13</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Creativity is expensive, and that is part of the point</h3>
+      <p class="idea-essence">Effort in the execution is read as sincerity about the offer.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A beautifully made piece of communication signals that the sender cared and could afford to care. A generic one signals indifference. Audiences read production quality, wit and craft as evidence about the organization behind them, largely without noticing that they are doing it.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Do not evaluate creative work only on message delivery. Ask what its quality implies about the company that paid for it.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Deliver the message at the lowest cost per impression.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Deliver it in a way that proves somebody took trouble.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-14" tabindex="-1">
+    <div class="idea-num">14</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Trust requires something at stake</h3>
+      <p class="idea-essence">We trust those who stand to lose if they betray us.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Reassurance comes from exposure, not from assertion. A supplier with a long reputation, a physical location, a name on the building or a personal guarantee has hostages to fortune. That vulnerability is what makes their promises credible, which is why anonymity and trust rarely coexist.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Give the customer something concrete you would lose by disappointing them. Named people, published standards, and refunds without conditions all work by putting you at risk.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Assert reliability.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Expose yourself to loss and let the customer see it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-15" tabindex="-1">
+    <div class="idea-num">15</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Efficiency destroys the value of a signal</h3>
+      <p class="idea-essence">An efficient gift is not a gift.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Cash is the most efficient present and the least meaningful, because efficiency removes exactly the evidence of care that the gift is supposed to carry. The same holds for flowers, handwritten notes and long engagements. What makes them work is that they were wasteful in a way that only a sincere person would accept.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Wherever a gesture is meant to communicate care, resist the urge to streamline it. Convenience and meaning often trade against each other.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Streamline the gesture.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Preserve the inefficiency that carries the meaning.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-16" tabindex="-1">
+    <div class="idea-num">16</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Brands are risk-reduction devices</h3>
+      <p class="idea-essence">A brand is a promise that somebody can be blamed if the promise breaks.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The economic function of a brand is not to charge more for the same thing. It is to reduce the buyer's fear of a bad outcome. In categories where a mistake is embarrassing, dangerous or hard to reverse, the branded option wins because it converts an unknown risk into a known one.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Work out what your buyer is afraid of, then build the brand around removing that fear rather than around product superiority.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Argue that the product is better.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Show that choosing you is the safe decision to defend.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-17" tabindex="-1">
+    <div class="idea-num">17</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Consistency and boredom are underrated brand assets</h3>
+      <p class="idea-essence">Reliability compounds. Constant reinvention resets the accumulated trust.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Brands are built by repetition over long periods, which is boring for the people who work on them and reassuring for the people who buy from them. Marketing teams change campaigns because they are tired of them, not because customers are. The audience is only ever partly paying attention, so repetition is what makes something familiar enough to be chosen.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Assume the audience has seen a fraction of what you have produced. Repeat the distinctive assets far past the point where the internal team is bored of them.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Refresh because the team has grown tired of it.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Repeat because the audience has barely registered it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-18" tabindex="-1">
+    <div class="idea-num">18</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Visible effort is a form of communication</h3>
+      <p class="idea-essence">People judge the unobservable by whatever they can observe.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Nobody can inspect your operations, your ethics or your competence directly. So they infer them from proxies: the state of the reception area, the tone of the confirmation email, the uniform, the packaging. These details are not superficial. They are the only evidence most people ever get.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Audit the touchpoints a customer can actually see and treat them as your real quality statement, particularly the small ones nobody has assigned an owner to.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Invest in unseen quality and expect it to be noticed.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Make quality visible in details people can inspect.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-19" tabindex="-1">
+    <div class="idea-num">19</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Reputation systems moved trust, they did not remove it</h3>
+      <p class="idea-essence">Ratings and platforms took on the risk-reduction job that brands used to hold alone.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A stranger's car became acceptable to get into once a rating system carried the trust. This did not abolish the need for costly signals, it relocated them. The platform now bears the reputational risk and pays the cost of maintaining it, which is why platforms defend their review systems so aggressively.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Identify who currently carries trust in your category. If it is a third party, your options are to earn standing inside their system or to build a reason for buyers to bypass it.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Assume your own brand is the trust mechanism.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Find out which institution actually holds the trust and work with that reality.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-20" tabindex="-1">
+    <div class="idea-num">20</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Make the seller's cost legible</h3>
+      <p class="idea-essence">Work that the customer cannot see does not count as work.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Hidden effort earns no credit. A repair that takes two minutes feels overpriced unless the expertise behind it is made apparent. Progress bars, itemized work, and explanations of what was checked all convert invisible labor into perceived value without changing the labor itself.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Show the work. Narrate what is happening during waits, list what was inspected, and explain why the thing that looked simple was not.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Deliver the outcome quietly.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Deliver the outcome and evidence of the effort behind it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="perception">
+  <header class="section-head">
+    <div class="section-roman">III</div>
+    <h2 class="section-title">Perception, Framing and Context</h2>
+    <p class="section-intro">Nothing is experienced directly. Every judgment is relative to a frame, and frames are cheaper to change than facts.</p>
+  </header>
+
+  <article class="idea" id="idea-21" tabindex="-1">
+    <div class="idea-num">21</div>
+    <div class="idea-body">
+      <h3 class="idea-title">We do not experience reality, we experience a model of it</h3>
+      <p class="idea-essence">Perception is a construction, so it can be engineered.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The brain builds a workable simulation from limited sensory input, prior expectation and context. Two people can receive the same objective facts and have genuinely different experiences of them. This is not a defect to be corrected but the medium in which all value is created and destroyed.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Treat the perceived version of your product as the real product, because it is the only version the customer ever meets.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Improve the object.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Improve the model of the object that forms in the customer's head.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-22" tabindex="-1">
+    <div class="idea-num">22</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Reframing is usually cheaper than fixing</h3>
+      <p class="idea-essence">Changing the meaning of a situation often costs a fraction of changing the situation.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The classic case is the office building where complaints about slow elevators stopped once mirrors were installed in the lobbies. The elevators did not get faster. The waiting became occupied rather than empty. The complaint was about the experience of waiting, not the duration of it.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>For any complaint, generate one expensive structural fix and three cheap perceptual ones, then test the cheap ones first.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Engineer the problem away.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Change what the situation means to the person in it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-23" tabindex="-1">
+    <div class="idea-num">23</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Context makes the same object into different products</h3>
+      <p class="idea-essence">Identical goods carry different value depending on where and how they are encountered.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The same coffee is a commodity in a vending machine and a small luxury in a cafe. The physical item is constant, the surrounding cues are not. Since context is often easier to alter than the product, it is frequently the highest-return variable available.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Before improving the product, change where it appears, who it appears alongside, and what it is compared to.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Compete on the item itself.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Compete on the setting the item appears in.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-24" tabindex="-1">
+    <div class="idea-num">24</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Uncertainty hurts more than delay</h3>
+      <p class="idea-essence">People tolerate waiting far better when they know how long it will be.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Countdown displays at bus stops and the moving car icon in ride-hailing apps did not make anything faster. They removed the anxiety of not knowing. Unexplained waiting feels open-ended, and open-ended waiting is what people find intolerable.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Where you cannot shorten a wait, make it legible: show progress, give an estimate, and explain what is happening.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Try to make the wait shorter.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Make the wait knowable.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-25" tabindex="-1">
+    <div class="idea-num">25</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Anchors set what counts as reasonable</h3>
+      <p class="idea-essence">Judgments are relative, and the first number seen shapes all the ones after it.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>There is no absolute sense of what a thing should cost. People decide by comparison with whatever reference point is available, including irrelevant ones. Whoever supplies the reference point has substantial control over what feels expensive.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Choose the comparison deliberately. Introduce a premium option to make the middle look sensible, or reframe the price against a different category entirely.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Justify the price on its own terms.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Control what the price is being compared against.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-26" tabindex="-1">
+    <div class="idea-num">26</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Losses loom larger than equivalent gains</h3>
+      <p class="idea-essence">The pain of losing something outweighs the pleasure of gaining the same thing.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>This asymmetry explains resistance to change, the power of free trials that create ownership, and why removing a feature causes more anger than adding one caused delight. It also explains why decision-makers protect the status quo even when the expected value of moving is positive.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Frame offers around what is being avoided or preserved rather than what is being gained. When asking people to change, minimize what they must give up.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Describe the upside of switching.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Remove the sense that something is being surrendered.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-27" tabindex="-1">
+    <div class="idea-num">27</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Placebos create real value</h3>
+      <p class="idea-essence">An effect produced by belief is still an effect.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>If an expectation reduces pain, improves an experience or raises satisfaction, the improvement is genuine to the person having it. Dismissing perceived benefit as fake benefit misunderstands where value lives. Most of the enjoyment attached to expensive goods works this way and is no less real for it.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Take reassurance, ritual and expectation seriously as part of the product, and do not strip them out as decoration.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Only count functional improvement.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Count improvement in experienced outcome, whatever produced it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-28" tabindex="-1">
+    <div class="idea-num">28</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Expectation changes the experience itself</h3>
+      <p class="idea-essence">What people are told about something alters what they perceive.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The same wine tastes better when believed to be expensive, and painkillers work better when branded. Expectation is not a distortion applied after the experience, it participates in producing the experience. This is why unboxing, framing and pre-purchase communication have measurable effects on satisfaction.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Set expectation deliberately before delivery. What you say beforehand becomes part of what the customer receives.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Let the product speak for itself.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Prime the experience before it begins.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-29" tabindex="-1">
+    <div class="idea-num">29</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Naming is an act of engineering</h3>
+      <p class="idea-essence">A name can change demand without a single change to the thing named.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Patagonian toothfish sold poorly until it was renamed Chilean sea bass. Whether a payment is called a fee, a contribution or a deposit shifts how fair it feels. Names carry category, status and expectation, and they are among the cheapest variables to change.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Treat naming as a design decision with real economic weight, including internal names for features, fees and processes.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Name things descriptively and accurately.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Name things according to the frame you want them judged in.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-30" tabindex="-1">
+    <div class="idea-num">30</div>
+    <div class="idea-body">
+      <h3 class="idea-title">The unit you quote changes the decision</h3>
+      <p class="idea-essence">Same figure, different denomination, different behavior.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A price per day feels smaller than the same price per year. Fuel consumption expressed as gallons per hundred miles produces better choices than miles per gallon, because the second format hides where the real savings are. Units are not neutral packaging for a number, they frame what comparison is easy.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Test several denominations of the same figure. Choose the one that makes the true trade-off easiest to see, or the one that makes the commitment feel proportionate.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Quote the number in its conventional form.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Choose the unit that produces the clearest or most favorable comparison.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="value">
+  <header class="section-head">
+    <div class="section-roman">IV</div>
+    <h2 class="section-title">Creating Value Without Changing the Product</h2>
+    <p class="section-intro">The alchemy proper. A set of moves that raise perceived worth, satisfaction or willingness to pay while the underlying object stays as it was.</p>
+  </header>
+
+  <article class="idea" id="idea-31" tabindex="-1">
+    <div class="idea-num">31</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Alchemy: value created in the mind rather than the factory</h3>
+      <p class="idea-essence">Perceived value can be manufactured, and it costs far less than physical improvement.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The medieval alchemists were wrong about lead and gold but right in spirit, because meaning genuinely can be conjured from very little. A change in story, setting, name or ritual can raise what something is worth to someone without altering a single physical property of it.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Keep a standing list of the non-physical levers available to you: story, name, context, ritual, scarcity, comparison, service tone. Work through them before authorizing capital expenditure.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Add value by adding cost.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Add value by adding meaning.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-32" tabindex="-1">
+    <div class="idea-num">32</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Psychological moonshots</h3>
+      <p class="idea-essence">Look for a large perceived improvement at a trivial real cost.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Making something feel ten times better is often much cheaper than making it ten times better. A live tracking map, a personal name on a package, or a well-designed apology can transform satisfaction for almost nothing. Organizations rarely staff for this because it does not fit an engineering or a finance budget line.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Run a standing search for improvements measured in satisfaction per dollar rather than performance per dollar. Fund them separately from product development.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Buy performance improvements.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Buy perception improvements at a fraction of the price.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-33" tabindex="-1">
+    <div class="idea-num">33</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Solve for meaning, not only for function</h3>
+      <p class="idea-essence">People buy what a purchase says and does for them socially, not only what it performs.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A watch keeps time, but that is not why an expensive one is bought. Function is the entry ticket and meaning is the reason for choosing between options that all function adequately. In mature categories, everything works, so meaning is the entire competitive ground.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Ask what your product allows the buyer to feel, signal or justify. Then make sure the offer and the communication support that job explicitly.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Compete on specification.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Compete on what owning it means.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-34" tabindex="-1">
+    <div class="idea-num">34</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Small changes can have disproportionate effects</h3>
+      <p class="idea-essence">Value is nonlinear, so tiny inputs sometimes produce very large outputs.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A single word in a letter, one extra option in a menu, or the position of a button can shift behavior far more than a major structural investment. The size of the cause tells you almost nothing about the size of the effect, which is the opposite of how budgets are usually allocated.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Do not screen ideas by how substantial they sound. Screen them by how cheaply they can be tested, and let the results do the sorting.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Assume large results require large programs.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Test small interventions that could plausibly produce large effects.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-35" tabindex="-1">
+    <div class="idea-num">35</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Ritual and ceremony are value, not waste</h3>
+      <p class="idea-essence">Formalized behavior creates significance that efficient behavior cannot.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The way a drink is served, a contract is signed, or a product is unwrapped changes how it is valued and remembered. Rituals mark an event as important, and importance is a large component of satisfaction. Stripping ceremony out in the name of speed removes the marker along with the minutes.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Identify the moments in your customer journey that deserve to feel like events, and design them as events rather than as steps.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Streamline every step.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Choose a few steps and make them ceremonial.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-36" tabindex="-1">
+    <div class="idea-num">36</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Effort and difficulty raise perceived worth</h3>
+      <p class="idea-essence">People value what they had to work for, including what they helped make.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Assembly, personalization and even mild inconvenience increase attachment. Something acquired too easily is discounted, which is why unlimited access can devalue an offer and why a small barrier can strengthen commitment rather than weaken it.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Where commitment matters more than conversion volume, retain a small, meaningful effort in the process instead of removing every obstacle.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Eliminate all friction everywhere.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Keep the friction that produces investment and remove the rest.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-37" tabindex="-1">
+    <div class="idea-num">37</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Design the ending</h3>
+      <p class="idea-essence">Experiences are remembered by their peak and their last moment, not their average.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Memory compresses a long experience into a few reference points. A flight, a hotel stay or a service call is recalled largely through its best or worst moment and how it finished. Improving the average across the whole event is expensive and has less effect on recall than fixing the final minute.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Map where the peak and the ending sit in your customer's experience and invest disproportionately there. Never end on an administrative task.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Raise the average quality throughout.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Engineer the peak and finish strongly.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-38" tabindex="-1">
+    <div class="idea-num">38</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Design for the worst case, not the average case</h3>
+      <p class="idea-essence">Satisfaction is governed by variance, and people remember the failures.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A service that is excellent most of the time and occasionally disastrous is judged by the disaster. Reducing the frequency and severity of bad outcomes usually improves reputation more than raising average performance, because the bad cases are what get talked about and remembered.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Audit the worst experience your system can produce, then measure how often it happens. Fix the tail before polishing the middle.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Improve the mean.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Compress the variance and eliminate the tail.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-39" tabindex="-1">
+    <div class="idea-num">39</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Sequence and bundle deliberately</h3>
+      <p class="idea-essence">The order in which things happen changes how the whole feels.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Improvement that builds toward a strong finish feels better than the same components in declining order. Combining several small annoyances into one and separating pleasures into distinct moments raises overall satisfaction, even though the underlying content is unchanged.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Group the unpleasant parts together, spread the good parts out, and order the whole so it improves toward the end.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Deliver things in operationally convenient order.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Order the experience for how it will be remembered.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-40" tabindex="-1">
+    <div class="idea-num">40</div>
+    <div class="idea-body">
+      <h3 class="idea-title">People satisfice and avoid regret</h3>
+      <p class="idea-essence">Buyers look for an answer that is good enough and defensible, not the optimal one.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Searching for the best option is costly and risky. Most people stop at something acceptable that they will not be blamed for. This means the winning product is often not the strongest on paper but the one that is easiest to justify and least likely to produce regret.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Make choosing you the low-regret option. Reduce the perceived downside of being wrong through guarantees, reversibility and social proof.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Prove you are the best available option.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Prove you are the option nobody will regret choosing.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="discovery">
+  <header class="section-head">
+    <div class="section-roman">V</div>
+    <h2 class="section-title">Discovery, Experimentation and Evidence</h2>
+    <p class="section-intro">How to find psychological solutions when they cannot be deduced. Sutherland's epistemology is closer to tinkering and natural history than to physics.</p>
+  </header>
+
+  <article class="idea" id="idea-41" tabindex="-1">
+    <div class="idea-num">41</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Test the things that sound stupid</h3>
+      <p class="idea-essence">The valuable ideas are in the space that reasonable analysis has already excluded.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Any idea that appears sensible has been considered by competitors. Ideas that sound absurd survive undiscovered because nobody is willing to spend credibility exploring them. That is exactly why they are where the remaining advantage sits.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Maintain a list of ideas that were dismissed as ridiculous. Cost out the cheapest possible test of each and run a few every quarter.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Filter proposals for plausibility first.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Filter proposals for cheapness of testing first.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-42" tabindex="-1">
+    <div class="idea-num">42</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Serendipity requires slack and tolerance for waste</h3>
+      <p class="idea-essence">A system with no waste has no capacity to discover anything.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Discovery is a search process with a high failure rate. If every activity must justify itself in advance, the only surviving activities are those whose outcomes were already known, which means nothing new is found. Some apparent waste is the price of the occasional large discovery.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Ring-fence a small share of budget and time explicitly for work that cannot be justified in advance and is not expected to pay back individually.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Require a business case for every activity.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Fund a deliberate portion of unjustifiable exploration.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-43" tabindex="-1">
+    <div class="idea-num">43</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Tinkering beats deduction</h3>
+      <p class="idea-essence">Most useful discoveries come from trying things, not from reasoning forward.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Practice frequently runs ahead of theory. Working solutions get found by fiddling, and the explanation arrives afterwards. Demanding a complete theory before permitting an experiment blocks the main route by which things are actually discovered.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Lower the bar for trying and raise the bar for scaling. Let cheap trials generate the evidence that a theory would otherwise have to supply upfront.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Understand first, then act.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Act cheaply, observe, then understand.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-44" tabindex="-1">
+    <div class="idea-num">44</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Cheap experiments beat expensive certainty</h3>
+      <p class="idea-essence">A small real test tells you more than a large forecast.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Organizations spend heavily on analysis to reduce uncertainty before acting, when a limited live trial would often resolve the question faster and for less. The forecast produces confidence, the trial produces information, and these are not the same thing.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>When a debate has run past a certain length, convert it into the smallest test that would settle it and stop arguing.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Analyze until the answer is agreed.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Test until the answer is observed.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-45" tabindex="-1">
+    <div class="idea-num">45</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Averages hide the mechanism</h3>
+      <p class="idea-essence">The useful information is often in the outliers the average deletes.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A campaign with a flat average result may contain one segment where the effect is enormous. Aggregation removes exactly the variation that would explain what is going on. The average is a summary of the past, not a description of any actual customer.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Before accepting a null result, break the data apart and look at the extremes. Ask who responded most strongly and why.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Read the headline number.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Read the distribution and interrogate the tails.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-46" tabindex="-1">
+    <div class="idea-num">46</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Ask what would have to be true</h3>
+      <p class="idea-essence">Turn disagreement about an idea into a question about evidence.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Arguing over whether a proposal is good produces a contest of confidence. Asking what conditions would make it work turns the same conversation into a list of testable assumptions. It also allows unpopular ideas to survive long enough to be checked.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>When an idea is being rejected, write down the two or three beliefs that would have to hold for it to succeed, then find the cheapest way to check the most doubtful one.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Debate whether the idea is right.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Identify what would make it right and go and look.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-47" tabindex="-1">
+    <div class="idea-num">47</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Testing only checks the ideas you already had</h3>
+      <p class="idea-essence">Optimization improves what exists and cannot invent what does not.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Split testing is excellent at refining known variants and useless at producing the option nobody submitted. A programme of continuous optimization tends to converge on a local best while the genuinely different alternative is never generated in the first place.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Separate the optimization budget from the exploration budget, and require the exploration budget to contain options that were not derived from current performance.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Test relentlessly within the current design.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Generate genuinely different options, then test.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-48" tabindex="-1">
+    <div class="idea-num">48</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Stated preference is not revealed preference</h3>
+      <p class="idea-essence">What people say they want is a poor predictor of what they choose.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Asking a person to forecast their own behavior gets an answer shaped by self-image, social acceptability and the way the question was asked. Observed behavior avoids all three. The gap between the two is not dishonesty, it is the limit of introspection.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Weight behavioral evidence above declared intention. When you must ask, ask about past behavior in specific situations rather than about future preferences.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Ask people what they want.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Watch what people do and ask what they did.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-49" tabindex="-1">
+    <div class="idea-num">49</div>
+    <div class="idea-body">
+      <h3 class="idea-title">People cannot reliably explain their own behavior</h3>
+      <p class="idea-essence">Introspection produces plausible stories, not accurate causes.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The reasons people give for their choices are reconstructions. They are usually coherent, often sincere, and frequently wrong about the actual driver. Research that treats these explanations as data about causes builds strategy on top of confabulation.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Use qualitative research to generate hypotheses and behavioral data to test them. Do not treat a focus group explanation as a finding.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Take the explanation at face value.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Treat the explanation as a hypothesis to be verified behaviorally.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-50" tabindex="-1">
+    <div class="idea-num">50</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Look for the problem behind the problem</h3>
+      <p class="idea-essence">The presenting complaint is rarely the operative one.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>People report the problem they can articulate, which is often a proxy for one they cannot. Complaints about price frequently mean uncertainty about value. Complaints about speed frequently mean boredom or anxiety. Solving the stated problem in these cases is expensive and ineffective.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>For each recurring complaint, generate at least two alternative underlying causes before accepting the literal reading and committing money to it.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Fix what was reported.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Diagnose what the report is standing in for.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="behavior">
+  <header class="section-head">
+    <div class="section-roman">VI</div>
+    <h2 class="section-title">Behavior Change and Persuasion</h2>
+    <p class="section-intro">Practical mechanics. How choices are actually moved, given that argument is one of the weakest available instruments.</p>
+  </header>
+
+  <article class="idea" id="idea-51" tabindex="-1">
+    <div class="idea-num">51</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Persuasion is rarely argument</h3>
+      <p class="idea-essence">Winning the logical case and changing the behavior are different projects.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Direct argument tends to trigger defense of the existing position. Behavior shifts more reliably through context, ease, social evidence and emotional framing. The person who has been argued into agreement often still does not act, which is why campaigns built on facts alone underperform.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Decide whether you need agreement or action. If you need action, spend the budget on making the action easy and normal rather than on proving the case.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Assemble the strongest evidence.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Assemble the conditions under which the action happens.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-52" tabindex="-1">
+    <div class="idea-num">52</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Remove friction before adding motivation</h3>
+      <p class="idea-essence">Most non-action is caused by small obstacles, not by insufficient desire.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Organizations respond to low uptake by increasing incentives, which is expensive, when the real cause is usually a form, a login, an unclear next step or an inconvenient time. Removing a trivial barrier frequently produces more change than a substantial financial inducement.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Walk the process yourself and count every point where a person has to make an effort or a decision. Remove them in order of triviality before touching the offer.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Increase the incentive.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Remove the obstacle nobody thought was significant.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-53" tabindex="-1">
+    <div class="idea-num">53</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Defaults do most of the work</h3>
+      <p class="idea-essence">Whatever happens when nobody decides is what mostly happens.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Pre-selected options, standard settings and automatic renewals determine outcomes at scale because choosing requires effort and carries the risk of getting it wrong. The default is also read as a recommendation, which gives it influence beyond mere convenience.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Identify every default in your product and process, and set each one deliberately. Treat an unexamined default as an unmanaged decision.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Offer a neutral choice and let people decide.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Set the default to the outcome that serves both sides, and make changing it easy.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-54" tabindex="-1">
+    <div class="idea-num">54</div>
+    <div class="idea-body">
+      <h3 class="idea-title">People copy people</h3>
+      <p class="idea-essence">Evidence of what others do is more persuasive than evidence of what is correct.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Social proof works because copying is a cheap and historically reliable heuristic. Telling people that most others already comply outperforms telling them why compliance is right. This applies with special force among groups the person identifies with.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Show real, specific and locally relevant evidence of adoption. Avoid drawing attention to how many people are not doing the desired thing.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Explain why the behavior is correct.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Show that similar people already behave that way.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-55" tabindex="-1">
+    <div class="idea-num">55</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Reciprocity creates obligation</h3>
+      <p class="idea-essence">Something given first changes what the recipient feels able to refuse.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>An unrequested favor, gift or piece of genuine help creates a sense of debt that operates below deliberate reasoning. This works best when the gift is unexpected, personalized and clearly not a transaction, which is precisely when it is hardest to justify on a spreadsheet.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Give something of real use before asking for anything, and make sure it does not look like a mechanism.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Make the ask and support it with reasons.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Give first, then ask.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-56" tabindex="-1">
+    <div class="idea-num">56</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Comparison sets and decoys shape choice</h3>
+      <p class="idea-essence">Adding an option changes how the existing options are judged.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Since people evaluate by comparison, introducing a third option can make a target option look obviously sensible without altering it. The middle of three feels safe, and an expensive option makes the one below it feel prudent rather than costly.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Design the option set as a whole rather than pricing each item in isolation. Some options exist to make other options easier to choose.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Present each option on its merits.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Build the choice set so the right option looks obvious.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-57" tabindex="-1">
+    <div class="idea-num">57</div>
+    <div class="idea-body">
+      <h3 class="idea-title">A reason, even a weak one, increases compliance</h3>
+      <p class="idea-essence">People accept requests more readily when a because is attached.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>The presence of a justification often matters more than its strength. This is not a trick so much as evidence that people are looking for permission and reassurance rather than proof. A request delivered without any reason feels arbitrary and invites resistance.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Never issue a request, a price or a policy without a short stated reason, even when the reason seems self-evident to you.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>State the requirement.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>State the requirement and why it exists.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-58" tabindex="-1">
+    <div class="idea-num">58</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Make it easy, attractive, social and timely</h3>
+      <p class="idea-essence">Four levers that generally outperform information campaigns.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Behavioral programs succeed when the desired action is simple to perform, appealing in the moment, visibly done by others, and prompted at the point where the person can act. Communication that arrives when action is impossible has almost no effect regardless of quality.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Check any intervention against all four. If it fails on timing or ease, fix those before improving the message.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Improve the message.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Improve the moment and the mechanics around the message.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-59" tabindex="-1">
+    <div class="idea-num">59</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Emotions are decision shortcuts, not noise</h3>
+      <p class="idea-essence">Feeling functions as a fast summary of accumulated experience.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Emotional reactions compress a large amount of learning into an immediate signal, which is why they are usually right and why they are hard to explain. Trying to strip emotion out of decision-making removes a functioning system and replaces it with a slower and often worse one.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Take strong intuitive reactions from customers and staff seriously as evidence, then investigate what the reaction is detecting.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Discount the emotional response.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Treat the emotional response as compressed information and decode it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-60" tabindex="-1">
+    <div class="idea-num">60</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Make the invisible visible</h3>
+      <p class="idea-essence">Unseen quality, safety and effort must be represented to be believed.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Customers cannot verify most of what they are buying. Cleanliness, security, expertise and care are all inferred from signals. A visible seal, an open kitchen, a named engineer or a printed checklist converts an unverifiable claim into observed evidence.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>For each quality you are asking people to take on trust, design a concrete artifact that lets them observe it instead.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Do the work well and expect trust.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Do the work well and produce visible evidence of it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="organizations">
+  <header class="section-head">
+    <div class="section-roman">VII</div>
+    <h2 class="section-title">Organizations, Incentives and Strategic Practice</h2>
+    <p class="section-intro">Why companies systematically reject the ideas that would help them most, and what structural conditions allow behavioral thinking to survive contact with governance.</p>
+  </header>
+
+  <article class="idea" id="idea-61" tabindex="-1">
+    <div class="idea-num">61</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Demanding good reasons produces worse outcomes</h3>
+      <p class="idea-essence">The requirement to justify a decision in advance filters out the ideas with the highest upside.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Approval processes select for proposals that can be explained convincingly beforehand. Since the most valuable behavioral discoveries are counterintuitive, they cannot be explained convincingly beforehand, so they never reach approval. The organization ends up with a portfolio of unremarkable, defensible choices.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Create a route by which some ideas can be tested without a full business case, on the condition that the test is small and reversible.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Require justification proportional to the request.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Require reversibility instead of justification for small bets.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-62" tabindex="-1">
+    <div class="idea-num">62</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Defensive decision-making produces safe mediocrity</h3>
+      <p class="idea-essence">People choose the option that best protects them if it fails, not the one most likely to succeed.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>When a decision-maker bears personal risk for failure but shares little of the upside, the rational move is to select the choice that is easiest to defend afterwards. This is individually sensible and collectively damaging, and no amount of encouraging boldness fixes it while the incentives stand.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Change what happens to the person when a sanctioned experiment fails. Until failure is survivable, the safe option will keep winning.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Ask people to be more courageous.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Make the courageous option personally survivable.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-63" tabindex="-1">
+    <div class="idea-num">63</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Nobody gets fired for the spreadsheet-approved option</h3>
+      <p class="idea-essence">Quantification is often used to transfer blame rather than to improve accuracy.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>A number attached to a decision provides cover. If the outcome is poor, the model can be blamed rather than the judgment. This creates a strong pull toward decisions that can be numerically supported, regardless of whether the numbers describe anything important.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Ask openly whether a given analysis is being used to inform the decision or to insure the decision-maker. The two require different responses.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Ask for more analysis.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Ask what the analysis is for.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-64" tabindex="-1">
+    <div class="idea-num">64</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Every organization needs a licensed deviant</h3>
+      <p class="idea-essence">Someone must be formally permitted to propose the unreasonable.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Contrarian thinking does not survive in a system where every contribution must be defensible. It needs a designated role with explicit permission to be wrong in public. Without that permission, the useful heretic either self-censors or leaves, and the organization loses the only source of genuinely different options.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Name the role, protect it, and judge it on the quality of options generated rather than the hit rate.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Expect good ideas from the normal process.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Give one or two people explicit license to work outside it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-65" tabindex="-1">
+    <div class="idea-num">65</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Match the solution to the level of the problem</h3>
+      <p class="idea-essence">Technical, economic and psychological problems require different instruments.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Applying an engineering fix to a psychological problem is expensive and often ineffective, and the reverse is dangerous. Much wasted expenditure comes from misclassifying the problem at the outset, usually toward whichever discipline holds the budget.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Classify the problem before assigning it. Ask explicitly whether it is a physical constraint, an incentive failure or a perception issue.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Give the problem to the department that usually handles problems.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Diagnose the type of problem, then choose the discipline.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-66" tabindex="-1">
+    <div class="idea-num">66</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Distinctiveness is worth more than marginal superiority</h3>
+      <p class="idea-essence">Being noticeably different beats being slightly better at the same thing.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Marginal improvements are hard to perceive, easy to copy and expensive to achieve. Distinctiveness is perceptible immediately, protected by the competitor's reluctance to imitate, and cheaper to create. In a crowded market, being unmistakable outperforms being fractionally ahead.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Before funding an incremental performance gain, ask what the same money would buy in distinctiveness.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Close the gap on the leader's strengths.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Build something the leader would not want to copy.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-67" tabindex="-1">
+    <div class="idea-num">67</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Beware the local maximum</h3>
+      <p class="idea-essence">Continuous improvement climbs the hill you are already on.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Incremental optimization guarantees you reach the top of your current position and guarantees you never find a higher one elsewhere. Getting to a better peak requires a period of deliberately worse performance, which most measurement systems treat as failure and shut down.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Protect exploratory work from the metrics that govern the core business, and give it enough time to descend before it climbs.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Improve continuously against current benchmarks.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Accept a temporary decline in order to find a different peak.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-68" tabindex="-1">
+    <div class="idea-num">68</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Run a portfolio of small bets</h3>
+      <p class="idea-essence">With nonlinear payoffs, many cheap attempts beat one large commitment.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>If most experiments fail cheaply and a few succeed disproportionately, the sensible structure is many small exposures rather than a single well-argued investment. This also removes the pressure to be right about any individual attempt, which is what makes unconventional ideas politically possible.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Convert the annual big bet into a set of smaller ones with defined stop points, and judge the set rather than each item.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Concentrate resources behind the strongest single plan.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Spread resources across many cheap, independent attempts.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-69" tabindex="-1">
+    <div class="idea-num">69</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Judge the process, not only the outcome</h3>
+      <p class="idea-essence">Good decisions sometimes fail and bad decisions sometimes work.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Evaluating people purely on results in a high-variance environment teaches them to avoid variance. Since behavioral experimentation is inherently high-variance, outcome-only assessment reliably destroys it. What should be assessed is whether the bet was well constructed, cheap to test, and correctly stopped.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Review experiments on design quality and speed of learning as well as on result, and record the reasoning at the time rather than after.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Reward what worked.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Reward well-made bets and honest stops, including the losses.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="idea" id="idea-70" tabindex="-1">
+    <div class="idea-num">70</div>
+    <div class="idea-body">
+      <h3 class="idea-title">Keep a discovery budget for what you cannot yet justify</h3>
+      <p class="idea-essence">Institutionalize the search for value that no business case will authorize.</p>
+      <div class="idea-block">
+        <div class="block-label">What it means</div>
+        <p>Everything else in this document depends on there being a protected space for work that cannot be defended in advance. Without a standing budget, a named owner and permission to fail, behavioral ideas remain interesting anecdotes and never become practice. The structure is the strategy.</p>
+      </div>
+      <div class="idea-block">
+        <div class="block-label">How it is used</div>
+        <p>Allocate a fixed percentage of budget, a named owner, and a review cycle that reports learning rather than return. Treat it as the cost of not being permanently stuck at your current local maximum.</p>
+      </div>
+      <div class="moves">
+        <div class="move move-default">
+          <div class="move-label">Default move</div>
+          <p>Fund only what can be justified.</p>
+        </div>
+        <div class="move move-alchemy">
+          <div class="move-label">Alchemical move</div>
+          <p>Fund a standing allowance for the unjustifiable and manage it properly.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+      <section class="colophon">
+        <h2>Note on sources</h2>
+        <p>Compiled from Rory Sutherland's <i>Alchemy: The Dark Art and Curious Science of Creating Magic in Brands, Business and Life</i> (2019), together with recurring arguments from his TED talks, his Nudgestock and conference lectures, his industry seminars and his columns. Related material from the behavioral science literature he draws on, including work on loss aversion, signaling theory, choice architecture and the peak-end rule, is incorporated where it clarifies a point.</p>
+        <p>All explanations are original paraphrase intended for practitioner use. Where an example is well known, such as the Eurostar journey or the elevator mirrors, it is described rather than quoted. Ideas are numbered for reference only; the numbering is not his.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer class="sitefoot">
+  <div class="inner">
+    <p>Compiled from Rory Sutherland's <i>Alchemy: The Dark Art and Curious Science of Creating Magic in Brands, Business and Life</i> (2019) and the recurring arguments in his talks, lectures and columns. All explanations are original paraphrase written for practitioner use. The numbering is an organising device and is not his.</p>
+    <p><a href="index.html">Reference document</a> &middot; <a href="study.html">Study deck</a> &middot; <a href="assets/data/ideas.json">ideas.json</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/doc.js"></script>
+</body>
+</html>

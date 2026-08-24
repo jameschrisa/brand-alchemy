@@ -1,0 +1,148 @@
+/* ==========================================================================
+   study.css — the study deck (study.html)
+   ========================================================================== */
+
+.study-wrap{max-width:1240px;margin:0 auto;padding:0 32px 40px}
+
+/* ---------- header ---------- */
+.study-head{padding:56px 0 0;max-width:720px}
+.study-title{font-family:var(--serif);font-size:clamp(36px,5vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:18px 0 0}
+.study-title em{font-style:italic;font-weight:400;color:var(--accent)}
+.study-lede{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--ink-2);margin:18px 0 0}
+.study-help{
+  margin:20px 0 0;font-size:13.5px;color:var(--muted);
+  border-left:2px solid var(--accent);padding:2px 0 2px 14px;max-width:660px;
+}
+.study-help kbd{
+  font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:2px;padding:1px 5px;color:var(--ink);
+}
+
+/* ---------- control bar ---------- */
+.controls{
+  position:sticky;top:var(--bar);z-index:50;margin-top:36px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  background:color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter:saturate(140%) blur(10px);
+}
+#search{
+  font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--panel);
+  border:1px solid var(--rule);padding:9px 12px;border-radius:2px;min-width:220px;flex:1 1 220px;max-width:340px;
+}
+#search::placeholder{color:var(--faint)}
+#sectionFilter{
+  font-family:var(--mono);font-size:11px;color:var(--ink);background:var(--panel);
+  border:1px solid var(--rule);padding:9px 10px;border-radius:2px;max-width:260px;
+}
+.btn{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);color:var(--ink-2);
+  padding:9px 13px;border-radius:2px;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent-tint);border-color:var(--accent);color:var(--accent)}
+.count{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* ---------- deck ---------- */
+.deck{
+  display:grid;gap:18px;padding:28px 0 0;
+  grid-template-columns:repeat(auto-fill,minmax(324px,1fr));
+}
+.card{
+  position:relative;height:392px;perspective:1600px;
+}
+.card.hidden{display:none}
+.card.dragging{opacity:.38}
+.card.over::after{
+  content:"";position:absolute;inset:-9px;border:1px dashed var(--accent);border-radius:4px;pointer-events:none;
+}
+
+.card-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.1,.2,1);
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--raised);border:1px solid var(--rule);border-radius:3px;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+}
+.face-back{transform:rotateY(180deg)}
+.card.marked .face{border-color:var(--accent)}
+.card.marked .face-front{box-shadow:var(--shadow), inset 3px 0 0 var(--accent)}
+
+/* card chrome */
+.card-top{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px 10px;border-bottom:1px solid var(--rule-soft);flex-shrink:0;
+}
+.card-num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.04em}
+.card-sec{
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.card-tools{margin-left:auto;display:flex;align-items:center;gap:2px}
+.tool{
+  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+  background:none;border:0;color:var(--faint);cursor:pointer;padding:0;border-radius:2px;
+}
+.tool:hover{color:var(--accent);background:var(--panel)}
+.tool svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool.bookmark[aria-pressed="true"]{color:var(--accent)}
+.tool.bookmark[aria-pressed="true"] svg{fill:currentColor}
+.handle{cursor:grab;touch-action:none}
+.handle:active{cursor:grabbing}
+
+.card-body{padding:18px 20px 0;overflow-y:auto;flex:1;scrollbar-width:thin}
+.card-body::-webkit-scrollbar{width:6px}
+.card-body::-webkit-scrollbar-thumb{background:var(--rule)}
+.card-title{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.015em;margin:0}
+.card-essence{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;color:var(--accent);margin:12px 0 0}
+
+.card-block{margin:0 0 16px}
+.card-block:first-child{margin-top:2px}
+.card-block .label{display:block;margin-bottom:5px}
+.card-block p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+.card-moves{border-top:1px solid var(--rule);padding-top:12px;margin-bottom:18px}
+.card-move{display:flex;gap:10px;font-size:13px;line-height:1.45;margin-bottom:8px}
+.card-move .label{flex:0 0 74px;padding-top:2px}
+.card-move p{margin:0;color:var(--muted)}
+.card-move.alt .label{color:var(--accent)}
+.card-move.alt p{color:var(--ink)}
+
+.card-foot{
+  padding:10px 14px;border-top:1px solid var(--rule-soft);flex-shrink:0;
+  display:flex;align-items:center;gap:8px;
+}
+.flipbtn{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);color:var(--ink-2);
+  padding:7px 12px;border-radius:2px;cursor:pointer;
+}
+.flipbtn:hover{border-color:var(--accent);color:var(--accent)}
+.card-hint{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+
+.empty{
+  padding:64px 0;text-align:center;color:var(--muted);font-family:var(--serif);font-size:19px;font-style:italic;
+}
+.empty.hidden{display:none}
+
+@media (max-width:700px){
+  .study-wrap{padding:0 20px 40px}
+  .study-head{padding-top:36px}
+  .deck{grid-template-columns:1fr;gap:16px}
+  .card{height:420px}
+  .count{margin-left:0;width:100%}
+}
+@media print{
+  .controls,.sitebar,.sitefoot,.study-help,.card-foot,.card-tools{display:none}
+  .card{height:auto;perspective:none;break-inside:avoid}
+  .card-inner{transform:none!important}
+  .face{position:static;transform:none!important;backface-visibility:visible;box-shadow:none}
+  .face-back{margin-top:8px}
+  .deck{display:block}
+}
