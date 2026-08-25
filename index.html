@@ -8,36 +8,464 @@
 <meta property="og:title" content="Alchemy: Seventy Core Ideas">
 <meta property="og:description" content="Seventy operating ideas from Rory Sutherland's Alchemy, his lectures and his talks, with the practical meaning of each and the conventional move it replaces.">
 <meta property="og:type" content="article">
-<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#FBFAF8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171613'/%3E%3Cg fill='none' stroke='%23C79A55' stroke-width='3.2' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='21.5'/%3E%3Cpath d='M32 10.8 50.4 42.6H13.6Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='34.2' r='3.3' fill='%23C79A55'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171613'/%3E%3Cg fill='none' stroke='%23C79A55' stroke-width='3.2' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='21.5'/%3E%3Cpath d='M32 10.8 50.4 42.6H13.6Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='34.2' r='3.3' fill='%23C79A55'/%3E%3C/svg%3E">
+
 <script>
-/* set the theme before first paint to avoid a flash */
+/* set the stored theme before first paint so there is no flash */
 (function(){try{var t=JSON.parse(localStorage.getItem('alchemy:theme'));
-if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');
-document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
+if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
 </script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/doc.css">
+
+<style>
+/* ==========================================================================
+   base.css: design tokens, site chrome, shared primitives
+   Alchemy: Seventy Core Ideas
+   ========================================================================== */
+
+:root{
+  /* light: warm neutral paper, near-black ink, bronze accent */
+  --paper:#FBFAF8;
+  --panel:#F4F2ED;
+  --raised:#FFFFFF;
+  --ink:#171613;
+  --ink-2:#3B382F;
+  --muted:#7C7669;
+  --faint:#A9A296;
+  --rule:#E2DED4;
+  --rule-soft:#EDEAE2;
+  --accent:#96682D;
+  --accent-tint:#F0E7D8;
+  --shadow:0 1px 2px rgba(23,22,19,.05), 0 8px 22px rgba(23,22,19,.06);
+
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+
+  --sidebar:312px;
+  --bar:56px;
+  color-scheme:light;
+}
+
+[data-theme="dark"]{
+  --paper:#131210;
+  --panel:#1A1815;
+  --raised:#1F1D19;
+  --ink:#F2EFE8;
+  --ink-2:#D6D1C6;
+  --muted:#98917F;
+  --faint:#6E6858;
+  --rule:#2D2A24;
+  --rule-soft:#232019;
+  --accent:#C79A55;
+  --accent-tint:#2A241A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px rgba(0,0,0,.34);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease,color .2s ease;
+}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:200}
+.skip:focus{left:8px;top:8px}
+
+/* ---------- site bar ---------- */
+.sitebar{
+  position:sticky;top:0;z-index:60;height:var(--bar);
+  display:flex;align-items:center;gap:18px;
+  padding:0 22px;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.mark svg{width:22px;height:22px}
+.mark-text{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.mark-sub{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);padding-left:10px;margin-left:2px;border-left:1px solid var(--rule);
+}
+.sitenav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.sitenav a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:2px;
+}
+.sitenav a:hover{color:var(--ink);background:var(--panel)}
+.sitenav a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+
+.iconbtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;flex-shrink:0;
+  background:none;border:1px solid var(--rule);color:var(--ink);
+  cursor:pointer;border-radius:2px;padding:0;
+}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+.iconbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .sun{display:none}
+:not([data-theme="dark"]) .moon{display:none}
+
+/* ---------- shared type primitives ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+}
+.label{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ---------- footer ---------- */
+.sitefoot{
+  border-top:1px solid var(--rule);margin-top:96px;padding:36px 0 72px;
+}
+.sitefoot .inner{max-width:790px;margin:0 auto;padding:0 40px}
+.sitefoot p{color:var(--muted);font-size:13.5px;margin:0 0 10px;max-width:640px}
+.sitefoot a{color:var(--accent)}
+
+@media (max-width:700px){
+  .mark-sub{display:none}
+  .sitebar{padding:0 14px;gap:10px}
+  .sitenav a{padding:8px 8px}
+  .sitefoot .inner{padding:0 22px}
+}
+
+/* ==========================================================================
+   doc.css: the reference document (index.html)
+   ========================================================================== */
+
+.shell{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr)}
+
+/* ---------- index sidebar ---------- */
+.sidebar{
+  position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--rule);
+  padding:30px 0 64px;
+}
+.sidebar::-webkit-scrollbar{width:9px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--rule)}
+.brand{padding:0 28px 20px;border-bottom:1px solid var(--rule)}
+.brand-title{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:10px 0 0}
+.brand-sub{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+
+.filter-wrap{padding:18px 28px 14px;border-bottom:1px solid var(--rule)}
+#filter{
+  width:100%;font-family:var(--mono);font-size:12px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--rule);padding:9px 11px;border-radius:2px;
+}
+#filter::placeholder{color:var(--faint)}
+.filter-count{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px;letter-spacing:.05em}
+
+.nav-group{padding:22px 0 4px}
+.nav-section{
+  display:flex;gap:10px;align-items:baseline;padding:0 28px 10px;text-decoration:none;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);
+}
+.nav-section:hover{color:var(--accent)}
+.nav-roman{color:var(--accent);min-width:20px}
+.nav-list{list-style:none;margin:0;padding:0}
+.nav-item{
+  display:flex;gap:12px;align-items:baseline;padding:5px 28px 5px 26px;
+  text-decoration:none;font-size:13px;line-height:1.4;color:var(--muted);
+  border-left:2px solid transparent;transition:color .15s,border-color .15s;
+}
+.nav-item:hover{color:var(--ink)}
+.nav-num{font-family:var(--mono);font-size:10.5px;color:var(--faint);min-width:18px}
+.nav-item.active{color:var(--ink);border-left-color:var(--accent);background:linear-gradient(90deg,var(--accent-tint),transparent 72%)}
+.nav-item.active .nav-num{color:var(--accent)}
+.nav-item.hidden,.nav-group.hidden{display:none}
+
+/* ---------- document body ---------- */
+main{padding:0 0 40px}
+.wrap{max-width:790px;margin:0 auto;padding:0 40px}
+
+.masthead{padding:88px 0 0}
+.mast-eyebrow{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:26px;
+}
+.mast-title{
+  font-family:var(--serif);font-weight:600;font-size:clamp(46px,7vw,78px);
+  line-height:.98;letter-spacing:-.025em;margin:0;
+}
+.mast-title em{font-style:italic;font-weight:400;color:var(--accent)}
+.mast-standfirst{
+  font-family:var(--serif);font-size:20px;line-height:1.5;color:var(--ink-2);
+  max-width:600px;margin:26px 0 0;font-weight:400;
+}
+.mast-meta{
+  display:flex;flex-wrap:wrap;margin:44px 0 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.meta-cell{padding:16px 26px 16px 0;margin-right:26px;border-right:1px solid var(--rule-soft)}
+.meta-cell:last-child{border-right:0}
+.meta-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta-v{font-family:var(--serif);font-size:19px;margin-top:3px}
+.meta-v a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule)}
+.meta-v a:hover{border-bottom-color:var(--accent)}
+
+.preface{margin:44px 0 0}
+.preface p{color:var(--ink-2);margin:0 0 15px}
+.preface p:last-child{margin-bottom:0}
+
+/* ---------- sections ---------- */
+.section{padding-top:96px}
+.section-head{border-top:2px solid var(--ink);padding-top:20px;margin-bottom:12px}
+.section-roman{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--serif);font-size:33px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+.section-intro{color:var(--muted);font-size:15px;max-width:600px;margin:14px 0 0}
+
+/* ---------- idea entries ---------- */
+.idea{display:grid;grid-template-columns:64px minmax(0,1fr);padding:44px 0;border-bottom:1px solid var(--rule-soft)}
+.idea:last-child{border-bottom:0}
+.idea-num{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:6px;letter-spacing:.04em}
+.idea-title{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.24;letter-spacing:-.015em;margin:0}
+.idea-essence{
+  font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5;
+  color:var(--accent);margin:12px 0 0;max-width:600px;
+}
+.idea-block{margin-top:24px}
+.block-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.idea-block p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* signature: the opposition strip */
+.moves{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--rule)}
+.move{padding:15px 22px 15px 0}
+.move-alchemy{padding-left:22px;border-left:1px solid var(--rule);position:relative}
+.move-alchemy::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:100%;background:var(--accent)}
+.move-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--faint)}
+.move-alchemy .move-label{color:var(--accent)}
+.move p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.move-alchemy p{color:var(--ink)}
+
+.colophon{margin-top:110px;border-top:2px solid var(--ink);padding-top:22px}
+.colophon h2{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:400}
+.colophon p{color:var(--muted);font-size:14px;margin:0 0 12px;max-width:640px}
+
+.scrim{display:none}
+
+@media (max-width:1080px){:root{--sidebar:270px}.wrap{padding:0 32px}}
+@media (max-width:880px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;top:0;left:0;height:100vh;z-index:90;width:300px;max-width:86vw;
+    transform:translateX(-102%);transition:transform .22s ease;padding-top:24px;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .scrim.show{display:block;position:fixed;inset:0;background:rgba(23,22,19,.42);z-index:80}
+  .masthead{padding-top:44px}
+  .idea{grid-template-columns:1fr}
+  .idea-num{padding:0 0 8px}
+  .moves{grid-template-columns:1fr}
+  .move-alchemy{padding-left:0;border-left:0;border-top:1px solid var(--accent)}
+  .move-alchemy::before{display:none}
+  .meta-cell{border-right:0;padding-right:0}
+  .wrap{padding:0 22px}
+}
+
+@media print{
+  .sidebar,.sitebar,.scrim,.sitefoot,#indexToggle{display:none}
+  .shell{display:block}
+  body{background:#fff;color:#000;font-size:11pt}
+  .idea{break-inside:avoid;page-break-inside:avoid}
+  .section{padding-top:36px}
+  .masthead{padding-top:0}
+}
+
+/* ==========================================================================
+   study.css: the study deck (study.html)
+   ========================================================================== */
+
+.study-wrap{max-width:1240px;margin:0 auto;padding:0 32px 40px}
+
+/* ---------- header ---------- */
+.study-head{padding:56px 0 0;max-width:720px}
+.study-title{font-family:var(--serif);font-size:clamp(36px,5vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:18px 0 0}
+.study-title em{font-style:italic;font-weight:400;color:var(--accent)}
+.study-lede{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--ink-2);margin:18px 0 0}
+.study-help{
+  margin:20px 0 0;font-size:13.5px;color:var(--muted);
+  border-left:2px solid var(--accent);padding:2px 0 2px 14px;max-width:660px;
+}
+.study-help kbd{
+  font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:2px;padding:1px 5px;color:var(--ink);
+}
+
+/* ---------- control bar ---------- */
+.controls{
+  position:sticky;top:var(--bar);z-index:50;margin-top:36px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter:saturate(140%) blur(10px);
+}
+#search{
+  font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--panel);
+  border:1px solid var(--rule);padding:9px 12px;border-radius:2px;min-width:220px;flex:1 1 220px;max-width:340px;
+}
+#search::placeholder{color:var(--faint)}
+#sectionFilter{
+  font-family:var(--mono);font-size:11px;color:var(--ink);background:var(--panel);
+  border:1px solid var(--rule);padding:9px 10px;border-radius:2px;max-width:260px;
+}
+.btn{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);color:var(--ink-2);
+  padding:9px 13px;border-radius:2px;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent-tint);border-color:var(--accent);color:var(--accent)}
+.count{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* ---------- deck ---------- */
+.deck{
+  display:grid;gap:18px;padding:28px 0 0;
+  grid-template-columns:repeat(auto-fill,minmax(324px,1fr));
+}
+.card{
+  position:relative;height:392px;perspective:1600px;
+}
+.card.hidden{display:none}
+.card.dragging{opacity:.38}
+.card.over::after{
+  content:"";position:absolute;inset:-9px;border:1px dashed var(--accent);border-radius:4px;pointer-events:none;
+}
+
+.card-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.1,.2,1);
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--raised);border:1px solid var(--rule);border-radius:3px;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+}
+.face-back{transform:rotateY(180deg)}
+.card.marked .face{border-color:var(--accent)}
+.card.marked .face-front{box-shadow:var(--shadow), inset 3px 0 0 var(--accent)}
+
+/* card chrome */
+.card-top{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px 10px;border-bottom:1px solid var(--rule-soft);flex-shrink:0;
+}
+.card-num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.04em}
+.card-sec{
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.card-tools{margin-left:auto;display:flex;align-items:center;gap:2px}
+.tool{
+  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+  background:none;border:0;color:var(--faint);cursor:pointer;padding:0;border-radius:2px;
+}
+.tool:hover{color:var(--accent);background:var(--panel)}
+.tool svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool.bookmark[aria-pressed="true"]{color:var(--accent)}
+.tool.bookmark[aria-pressed="true"] svg{fill:currentColor}
+.handle{cursor:grab;touch-action:none}
+.handle:active{cursor:grabbing}
+
+.card-body{padding:18px 20px 0;overflow-y:auto;flex:1;scrollbar-width:thin}
+.card-body::-webkit-scrollbar{width:6px}
+.card-body::-webkit-scrollbar-thumb{background:var(--rule)}
+.card-title{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.015em;margin:0}
+.card-essence{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;color:var(--accent);margin:12px 0 0}
+
+.card-block{margin:0 0 16px}
+.card-block:first-child{margin-top:2px}
+.card-block .label{display:block;margin-bottom:5px}
+.card-block p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+.card-moves{border-top:1px solid var(--rule);padding-top:12px;margin-bottom:18px}
+.card-move{display:flex;gap:10px;font-size:13px;line-height:1.45;margin-bottom:8px}
+.card-move .label{flex:0 0 74px;padding-top:2px}
+.card-move p{margin:0;color:var(--muted)}
+.card-move.alt .label{color:var(--accent)}
+.card-move.alt p{color:var(--ink)}
+
+.card-foot{
+  padding:10px 14px;border-top:1px solid var(--rule-soft);flex-shrink:0;
+  display:flex;align-items:center;gap:8px;
+}
+.flipbtn{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);color:var(--ink-2);
+  padding:7px 12px;border-radius:2px;cursor:pointer;
+}
+.flipbtn:hover{border-color:var(--accent);color:var(--accent)}
+.card-hint{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+
+.empty{
+  padding:64px 0;text-align:center;color:var(--muted);font-family:var(--serif);font-size:19px;font-style:italic;
+}
+.empty.hidden{display:none}
+
+@media (max-width:700px){
+  .study-wrap{padding:0 20px 40px}
+  .study-head{padding-top:36px}
+  .deck{grid-template-columns:1fr;gap:16px}
+  .card{height:420px}
+  .count{margin-left:0;width:100%}
+}
+@media print{
+  .controls,.sitebar,.sitefoot,.study-help,.card-foot,.card-tools{display:none}
+  .card{height:auto;perspective:none;break-inside:avoid}
+  .card-inner{transform:none!important}
+  .face{position:static;transform:none!important;backface-visibility:visible;box-shadow:none}
+  .face-back{margin-top:8px}
+  .deck{display:block}
+}
+
+
+/* ---------- single file view switch ---------- */
+body[data-view="study"] .view-doc{display:none}
+body[data-view="doc"] .view-study{display:none}
+body[data-view="study"] #indexToggle{display:none}
+.viewtab{cursor:pointer}
+@media print{
+  body[data-view="doc"] .view-study,
+  body[data-view="study"] .view-doc{display:none}
+}
+
+</style>
 </head>
-<body>
+<body data-view="doc">
 <a class="skip" href="#content">Skip to content</a>
 
 <header class="sitebar">
-  <button class="iconbtn" id="indexToggle" type="button" aria-label="Toggle index" aria-expanded="false" title="Index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="mark" href="index.html">
+  <button class="iconbtn" id="indexToggle" type="button" aria-label="Toggle index" aria-expanded="false" title="Index">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="mark" href="#reference">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#171613"/><g fill="none" stroke="#C79A55" stroke-width="3.2" stroke-linejoin="round"><circle cx="32" cy="32" r="21.5"/><path d="M32 10.8 50.4 42.6H13.6Z"/></g><circle cx="32" cy="34.2" r="3.3" fill="#C79A55"/></svg>
     <span class="mark-text">Alchemy</span>
   </a>
   <span class="mark-sub">70 ideas</span>
   <nav class="sitenav">
-    <a href="index.html" aria-current="page">Reference</a>
-    <a href="study.html">Study deck</a>
+    <a class="viewtab" data-view="doc" href="#reference" aria-current="page">Reference</a>
+    <a class="viewtab" data-view="study" href="#study">Study deck</a>
     <button class="iconbtn" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
@@ -47,6 +475,8 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
 
 <div class="scrim" id="scrim"></div>
 
+<!-- ====================== reference document ====================== -->
+<div class="view view-doc" id="reference">
 <div class="shell">
   <aside class="sidebar" id="sidebar" aria-label="Document index">
     <div class="brand">
@@ -169,7 +599,7 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
         <div class="mast-meta">
           <div class="meta-cell"><div class="meta-k">Ideas</div><div class="meta-v">70</div></div>
           <div class="meta-cell"><div class="meta-k">Sections</div><div class="meta-v">7</div></div>
-          <div class="meta-cell"><div class="meta-k">Review</div><div class="meta-v"><a href="study.html">Study deck</a></div></div>
+          <div class="meta-cell"><div class="meta-k">Review</div><div class="meta-v"><a class="viewtab" data-view="study" href="#study">Study deck</a></div></div>
         </div>
         <div class="preface">
           <p>The central claim running through all of this is short. Value is not a property of objects. It is produced in the mind of the person encountering them, which means it can be created, destroyed or transferred without touching the object at all. Most organizations are structured to ignore this, because the levers involved cannot be justified in advance and do not appear on a cost line.</p>
@@ -185,7 +615,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">The foundation of Sutherland's argument. Human decisions follow a logic of their own, and the failure to see it causes organizations to spend heavily on the wrong problem.</p>
   </header>
 
-  <article class="idea" id="idea-1" tabindex="-1">
+  <article class="idea" id="idea-1" tabindex="-1"
+           data-n="1" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">01</div>
     <div class="idea-body">
       <h3 class="idea-title">Rational problems can have psychological solutions</h3>
@@ -211,7 +643,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-2" tabindex="-1">
+  <article class="idea" id="idea-2" tabindex="-1"
+           data-n="2" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">02</div>
     <div class="idea-body">
       <h3 class="idea-title">Psycho-logic: behavior has a hidden logic of its own</h3>
@@ -237,7 +671,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-3" tabindex="-1">
+  <article class="idea" id="idea-3" tabindex="-1"
+           data-n="3" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">03</div>
     <div class="idea-body">
       <h3 class="idea-title">The opposite of a good idea can also be a good idea</h3>
@@ -263,7 +699,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-4" tabindex="-1">
+  <article class="idea" id="idea-4" tabindex="-1"
+           data-n="4" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">04</div>
     <div class="idea-body">
       <h3 class="idea-title">It does not pay to be logical if everyone else is being logical</h3>
@@ -289,7 +727,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-5" tabindex="-1">
+  <article class="idea" id="idea-5" tabindex="-1"
+           data-n="5" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">05</div>
     <div class="idea-body">
       <h3 class="idea-title">We decide first and explain afterwards</h3>
@@ -315,7 +755,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-6" tabindex="-1">
+  <article class="idea" id="idea-6" tabindex="-1"
+           data-n="6" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">06</div>
     <div class="idea-body">
       <h3 class="idea-title">Economics models a human being who does not exist</h3>
@@ -341,7 +783,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-7" tabindex="-1">
+  <article class="idea" id="idea-7" tabindex="-1"
+           data-n="7" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">07</div>
     <div class="idea-body">
       <h3 class="idea-title">We measure what is easy to measure, not what matters</h3>
@@ -367,7 +811,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-8" tabindex="-1">
+  <article class="idea" id="idea-8" tabindex="-1"
+           data-n="8" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">08</div>
     <div class="idea-body">
       <h3 class="idea-title">Efficiency and value are not the same thing</h3>
@@ -393,7 +839,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-9" tabindex="-1">
+  <article class="idea" id="idea-9" tabindex="-1"
+           data-n="9" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">09</div>
     <div class="idea-body">
       <h3 class="idea-title">Optimizing one number damages the system around it</h3>
@@ -419,7 +867,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-10" tabindex="-1">
+  <article class="idea" id="idea-10" tabindex="-1"
+           data-n="10" data-roman="I"
+           data-section="Psycho-Logic and the Limits of Reason" data-section-id="psycho-logic">
     <div class="idea-num">10</div>
     <div class="idea-body">
       <h3 class="idea-title">If the logical answer worked, someone would already have used it</h3>
@@ -453,7 +903,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">Why expense, inefficiency and visible effort carry information that cheap talk cannot. This is the biological backbone of Sutherland's defense of advertising and brands.</p>
   </header>
 
-  <article class="idea" id="idea-11" tabindex="-1">
+  <article class="idea" id="idea-11" tabindex="-1"
+           data-n="11" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">11</div>
     <div class="idea-body">
       <h3 class="idea-title">Costly signaling: the expense is the message</h3>
@@ -479,7 +931,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-12" tabindex="-1">
+  <article class="idea" id="idea-12" tabindex="-1"
+           data-n="12" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">12</div>
     <div class="idea-body">
       <h3 class="idea-title">Advertising works as a demonstration of commitment</h3>
@@ -505,7 +959,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-13" tabindex="-1">
+  <article class="idea" id="idea-13" tabindex="-1"
+           data-n="13" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">13</div>
     <div class="idea-body">
       <h3 class="idea-title">Creativity is expensive, and that is part of the point</h3>
@@ -531,7 +987,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-14" tabindex="-1">
+  <article class="idea" id="idea-14" tabindex="-1"
+           data-n="14" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">14</div>
     <div class="idea-body">
       <h3 class="idea-title">Trust requires something at stake</h3>
@@ -557,7 +1015,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-15" tabindex="-1">
+  <article class="idea" id="idea-15" tabindex="-1"
+           data-n="15" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">15</div>
     <div class="idea-body">
       <h3 class="idea-title">Efficiency destroys the value of a signal</h3>
@@ -583,7 +1043,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-16" tabindex="-1">
+  <article class="idea" id="idea-16" tabindex="-1"
+           data-n="16" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">16</div>
     <div class="idea-body">
       <h3 class="idea-title">Brands are risk-reduction devices</h3>
@@ -609,7 +1071,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-17" tabindex="-1">
+  <article class="idea" id="idea-17" tabindex="-1"
+           data-n="17" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">17</div>
     <div class="idea-body">
       <h3 class="idea-title">Consistency and boredom are underrated brand assets</h3>
@@ -635,7 +1099,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-18" tabindex="-1">
+  <article class="idea" id="idea-18" tabindex="-1"
+           data-n="18" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">18</div>
     <div class="idea-body">
       <h3 class="idea-title">Visible effort is a form of communication</h3>
@@ -661,7 +1127,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-19" tabindex="-1">
+  <article class="idea" id="idea-19" tabindex="-1"
+           data-n="19" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">19</div>
     <div class="idea-body">
       <h3 class="idea-title">Reputation systems moved trust, they did not remove it</h3>
@@ -687,7 +1155,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-20" tabindex="-1">
+  <article class="idea" id="idea-20" tabindex="-1"
+           data-n="20" data-roman="II"
+           data-section="Signaling, Cost and Trust" data-section-id="signalling">
     <div class="idea-num">20</div>
     <div class="idea-body">
       <h3 class="idea-title">Make the seller's cost legible</h3>
@@ -721,7 +1191,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">Nothing is experienced directly. Every judgment is relative to a frame, and frames are cheaper to change than facts.</p>
   </header>
 
-  <article class="idea" id="idea-21" tabindex="-1">
+  <article class="idea" id="idea-21" tabindex="-1"
+           data-n="21" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">21</div>
     <div class="idea-body">
       <h3 class="idea-title">We do not experience reality, we experience a model of it</h3>
@@ -747,7 +1219,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-22" tabindex="-1">
+  <article class="idea" id="idea-22" tabindex="-1"
+           data-n="22" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">22</div>
     <div class="idea-body">
       <h3 class="idea-title">Reframing is usually cheaper than fixing</h3>
@@ -773,7 +1247,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-23" tabindex="-1">
+  <article class="idea" id="idea-23" tabindex="-1"
+           data-n="23" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">23</div>
     <div class="idea-body">
       <h3 class="idea-title">Context makes the same object into different products</h3>
@@ -799,7 +1275,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-24" tabindex="-1">
+  <article class="idea" id="idea-24" tabindex="-1"
+           data-n="24" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">24</div>
     <div class="idea-body">
       <h3 class="idea-title">Uncertainty hurts more than delay</h3>
@@ -825,7 +1303,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-25" tabindex="-1">
+  <article class="idea" id="idea-25" tabindex="-1"
+           data-n="25" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">25</div>
     <div class="idea-body">
       <h3 class="idea-title">Anchors set what counts as reasonable</h3>
@@ -851,7 +1331,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-26" tabindex="-1">
+  <article class="idea" id="idea-26" tabindex="-1"
+           data-n="26" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">26</div>
     <div class="idea-body">
       <h3 class="idea-title">Losses loom larger than equivalent gains</h3>
@@ -877,7 +1359,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-27" tabindex="-1">
+  <article class="idea" id="idea-27" tabindex="-1"
+           data-n="27" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">27</div>
     <div class="idea-body">
       <h3 class="idea-title">Placebos create real value</h3>
@@ -903,7 +1387,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-28" tabindex="-1">
+  <article class="idea" id="idea-28" tabindex="-1"
+           data-n="28" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">28</div>
     <div class="idea-body">
       <h3 class="idea-title">Expectation changes the experience itself</h3>
@@ -929,7 +1415,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-29" tabindex="-1">
+  <article class="idea" id="idea-29" tabindex="-1"
+           data-n="29" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">29</div>
     <div class="idea-body">
       <h3 class="idea-title">Naming is an act of engineering</h3>
@@ -955,7 +1443,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-30" tabindex="-1">
+  <article class="idea" id="idea-30" tabindex="-1"
+           data-n="30" data-roman="III"
+           data-section="Perception, Framing and Context" data-section-id="perception">
     <div class="idea-num">30</div>
     <div class="idea-body">
       <h3 class="idea-title">The unit you quote changes the decision</h3>
@@ -989,7 +1479,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">The alchemy proper. A set of moves that raise perceived worth, satisfaction or willingness to pay while the underlying object stays as it was.</p>
   </header>
 
-  <article class="idea" id="idea-31" tabindex="-1">
+  <article class="idea" id="idea-31" tabindex="-1"
+           data-n="31" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">31</div>
     <div class="idea-body">
       <h3 class="idea-title">Alchemy: value created in the mind rather than the factory</h3>
@@ -1015,7 +1507,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-32" tabindex="-1">
+  <article class="idea" id="idea-32" tabindex="-1"
+           data-n="32" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">32</div>
     <div class="idea-body">
       <h3 class="idea-title">Psychological moonshots</h3>
@@ -1041,7 +1535,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-33" tabindex="-1">
+  <article class="idea" id="idea-33" tabindex="-1"
+           data-n="33" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">33</div>
     <div class="idea-body">
       <h3 class="idea-title">Solve for meaning, not only for function</h3>
@@ -1067,7 +1563,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-34" tabindex="-1">
+  <article class="idea" id="idea-34" tabindex="-1"
+           data-n="34" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">34</div>
     <div class="idea-body">
       <h3 class="idea-title">Small changes can have disproportionate effects</h3>
@@ -1093,7 +1591,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-35" tabindex="-1">
+  <article class="idea" id="idea-35" tabindex="-1"
+           data-n="35" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">35</div>
     <div class="idea-body">
       <h3 class="idea-title">Ritual and ceremony are value, not waste</h3>
@@ -1119,7 +1619,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-36" tabindex="-1">
+  <article class="idea" id="idea-36" tabindex="-1"
+           data-n="36" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">36</div>
     <div class="idea-body">
       <h3 class="idea-title">Effort and difficulty raise perceived worth</h3>
@@ -1145,7 +1647,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-37" tabindex="-1">
+  <article class="idea" id="idea-37" tabindex="-1"
+           data-n="37" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">37</div>
     <div class="idea-body">
       <h3 class="idea-title">Design the ending</h3>
@@ -1171,7 +1675,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-38" tabindex="-1">
+  <article class="idea" id="idea-38" tabindex="-1"
+           data-n="38" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">38</div>
     <div class="idea-body">
       <h3 class="idea-title">Design for the worst case, not the average case</h3>
@@ -1197,7 +1703,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-39" tabindex="-1">
+  <article class="idea" id="idea-39" tabindex="-1"
+           data-n="39" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">39</div>
     <div class="idea-body">
       <h3 class="idea-title">Sequence and bundle deliberately</h3>
@@ -1223,7 +1731,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-40" tabindex="-1">
+  <article class="idea" id="idea-40" tabindex="-1"
+           data-n="40" data-roman="IV"
+           data-section="Creating Value Without Changing the Product" data-section-id="value">
     <div class="idea-num">40</div>
     <div class="idea-body">
       <h3 class="idea-title">People satisfice and avoid regret</h3>
@@ -1257,7 +1767,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">How to find psychological solutions when they cannot be deduced. Sutherland's epistemology is closer to tinkering and natural history than to physics.</p>
   </header>
 
-  <article class="idea" id="idea-41" tabindex="-1">
+  <article class="idea" id="idea-41" tabindex="-1"
+           data-n="41" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">41</div>
     <div class="idea-body">
       <h3 class="idea-title">Test the things that sound stupid</h3>
@@ -1283,7 +1795,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-42" tabindex="-1">
+  <article class="idea" id="idea-42" tabindex="-1"
+           data-n="42" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">42</div>
     <div class="idea-body">
       <h3 class="idea-title">Serendipity requires slack and tolerance for waste</h3>
@@ -1309,7 +1823,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-43" tabindex="-1">
+  <article class="idea" id="idea-43" tabindex="-1"
+           data-n="43" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">43</div>
     <div class="idea-body">
       <h3 class="idea-title">Tinkering beats deduction</h3>
@@ -1335,7 +1851,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-44" tabindex="-1">
+  <article class="idea" id="idea-44" tabindex="-1"
+           data-n="44" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">44</div>
     <div class="idea-body">
       <h3 class="idea-title">Cheap experiments beat expensive certainty</h3>
@@ -1361,7 +1879,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-45" tabindex="-1">
+  <article class="idea" id="idea-45" tabindex="-1"
+           data-n="45" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">45</div>
     <div class="idea-body">
       <h3 class="idea-title">Averages hide the mechanism</h3>
@@ -1387,7 +1907,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-46" tabindex="-1">
+  <article class="idea" id="idea-46" tabindex="-1"
+           data-n="46" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">46</div>
     <div class="idea-body">
       <h3 class="idea-title">Ask what would have to be true</h3>
@@ -1413,7 +1935,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-47" tabindex="-1">
+  <article class="idea" id="idea-47" tabindex="-1"
+           data-n="47" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">47</div>
     <div class="idea-body">
       <h3 class="idea-title">Testing only checks the ideas you already had</h3>
@@ -1439,7 +1963,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-48" tabindex="-1">
+  <article class="idea" id="idea-48" tabindex="-1"
+           data-n="48" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">48</div>
     <div class="idea-body">
       <h3 class="idea-title">Stated preference is not revealed preference</h3>
@@ -1465,7 +1991,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-49" tabindex="-1">
+  <article class="idea" id="idea-49" tabindex="-1"
+           data-n="49" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">49</div>
     <div class="idea-body">
       <h3 class="idea-title">People cannot reliably explain their own behavior</h3>
@@ -1491,7 +2019,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-50" tabindex="-1">
+  <article class="idea" id="idea-50" tabindex="-1"
+           data-n="50" data-roman="V"
+           data-section="Discovery, Experimentation and Evidence" data-section-id="discovery">
     <div class="idea-num">50</div>
     <div class="idea-body">
       <h3 class="idea-title">Look for the problem behind the problem</h3>
@@ -1525,7 +2055,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">Practical mechanics. How choices are actually moved, given that argument is one of the weakest available instruments.</p>
   </header>
 
-  <article class="idea" id="idea-51" tabindex="-1">
+  <article class="idea" id="idea-51" tabindex="-1"
+           data-n="51" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">51</div>
     <div class="idea-body">
       <h3 class="idea-title">Persuasion is rarely argument</h3>
@@ -1551,7 +2083,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-52" tabindex="-1">
+  <article class="idea" id="idea-52" tabindex="-1"
+           data-n="52" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">52</div>
     <div class="idea-body">
       <h3 class="idea-title">Remove friction before adding motivation</h3>
@@ -1577,7 +2111,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-53" tabindex="-1">
+  <article class="idea" id="idea-53" tabindex="-1"
+           data-n="53" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">53</div>
     <div class="idea-body">
       <h3 class="idea-title">Defaults do most of the work</h3>
@@ -1603,7 +2139,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-54" tabindex="-1">
+  <article class="idea" id="idea-54" tabindex="-1"
+           data-n="54" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">54</div>
     <div class="idea-body">
       <h3 class="idea-title">People copy people</h3>
@@ -1629,7 +2167,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-55" tabindex="-1">
+  <article class="idea" id="idea-55" tabindex="-1"
+           data-n="55" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">55</div>
     <div class="idea-body">
       <h3 class="idea-title">Reciprocity creates obligation</h3>
@@ -1655,7 +2195,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-56" tabindex="-1">
+  <article class="idea" id="idea-56" tabindex="-1"
+           data-n="56" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">56</div>
     <div class="idea-body">
       <h3 class="idea-title">Comparison sets and decoys shape choice</h3>
@@ -1681,7 +2223,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-57" tabindex="-1">
+  <article class="idea" id="idea-57" tabindex="-1"
+           data-n="57" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">57</div>
     <div class="idea-body">
       <h3 class="idea-title">A reason, even a weak one, increases compliance</h3>
@@ -1707,7 +2251,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-58" tabindex="-1">
+  <article class="idea" id="idea-58" tabindex="-1"
+           data-n="58" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">58</div>
     <div class="idea-body">
       <h3 class="idea-title">Make it easy, attractive, social and timely</h3>
@@ -1733,7 +2279,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-59" tabindex="-1">
+  <article class="idea" id="idea-59" tabindex="-1"
+           data-n="59" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">59</div>
     <div class="idea-body">
       <h3 class="idea-title">Emotions are decision shortcuts, not noise</h3>
@@ -1759,7 +2307,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-60" tabindex="-1">
+  <article class="idea" id="idea-60" tabindex="-1"
+           data-n="60" data-roman="VI"
+           data-section="Behavior Change and Persuasion" data-section-id="behavior">
     <div class="idea-num">60</div>
     <div class="idea-body">
       <h3 class="idea-title">Make the invisible visible</h3>
@@ -1793,7 +2343,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     <p class="section-intro">Why companies systematically reject the ideas that would help them most, and what structural conditions allow behavioral thinking to survive contact with governance.</p>
   </header>
 
-  <article class="idea" id="idea-61" tabindex="-1">
+  <article class="idea" id="idea-61" tabindex="-1"
+           data-n="61" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">61</div>
     <div class="idea-body">
       <h3 class="idea-title">Demanding good reasons produces worse outcomes</h3>
@@ -1819,7 +2371,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-62" tabindex="-1">
+  <article class="idea" id="idea-62" tabindex="-1"
+           data-n="62" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">62</div>
     <div class="idea-body">
       <h3 class="idea-title">Defensive decision-making produces safe mediocrity</h3>
@@ -1845,7 +2399,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-63" tabindex="-1">
+  <article class="idea" id="idea-63" tabindex="-1"
+           data-n="63" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">63</div>
     <div class="idea-body">
       <h3 class="idea-title">Nobody gets fired for the spreadsheet-approved option</h3>
@@ -1871,7 +2427,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-64" tabindex="-1">
+  <article class="idea" id="idea-64" tabindex="-1"
+           data-n="64" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">64</div>
     <div class="idea-body">
       <h3 class="idea-title">Every organization needs a licensed deviant</h3>
@@ -1897,7 +2455,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-65" tabindex="-1">
+  <article class="idea" id="idea-65" tabindex="-1"
+           data-n="65" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">65</div>
     <div class="idea-body">
       <h3 class="idea-title">Match the solution to the level of the problem</h3>
@@ -1923,7 +2483,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-66" tabindex="-1">
+  <article class="idea" id="idea-66" tabindex="-1"
+           data-n="66" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">66</div>
     <div class="idea-body">
       <h3 class="idea-title">Distinctiveness is worth more than marginal superiority</h3>
@@ -1949,7 +2511,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-67" tabindex="-1">
+  <article class="idea" id="idea-67" tabindex="-1"
+           data-n="67" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">67</div>
     <div class="idea-body">
       <h3 class="idea-title">Beware the local maximum</h3>
@@ -1975,7 +2539,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-68" tabindex="-1">
+  <article class="idea" id="idea-68" tabindex="-1"
+           data-n="68" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">68</div>
     <div class="idea-body">
       <h3 class="idea-title">Run a portfolio of small bets</h3>
@@ -2001,7 +2567,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-69" tabindex="-1">
+  <article class="idea" id="idea-69" tabindex="-1"
+           data-n="69" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">69</div>
     <div class="idea-body">
       <h3 class="idea-title">Judge the process, not only the outcome</h3>
@@ -2027,7 +2595,9 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </article>
 
-  <article class="idea" id="idea-70" tabindex="-1">
+  <article class="idea" id="idea-70" tabindex="-1"
+           data-n="70" data-roman="VII"
+           data-section="Organizations, Incentives and Strategic Practice" data-section-id="organizations">
     <div class="idea-num">70</div>
     <div class="idea-body">
       <h3 class="idea-title">Keep a discovery budget for what you cannot yet justify</h3>
@@ -2062,15 +2632,511 @@ document.write('<meta name="theme-color" content="#131210">');}}catch(e){}})();
     </div>
   </main>
 </div>
+</div>
+
+<!-- ====================== study deck ====================== -->
+<main class="view view-study study-wrap" id="study">
+  <header class="study-head">
+    <div class="eyebrow">Working deck &middot; 70 cards</div>
+    <h1 class="study-title">Study the <em>seventy</em></h1>
+    <p class="study-lede">One card per idea. Read the front, work out what it implies, then flip it for the explanation and the move it replaces.</p>
+    <p class="study-help">
+      Flip a card with its button. Drag by the <strong>&#8942;&#8942;</strong> handle to rearrange, or focus the handle and use <kbd>&larr;</kbd> <kbd>&rarr;</kbd>. Bookmark with the flag. Your order and bookmarks are saved in this browser.<span id="storeNote"></span>
+    </p>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search all 70 cards" aria-label="Search cards">
+    <select id="sectionFilter" aria-label="Filter by section">
+      <option value="">All sections</option>
+    </select>
+    <button class="btn" id="onlyMarked" type="button" aria-pressed="false">Bookmarked</button>
+    <button class="btn" id="flipAllBtn" type="button">Show all detail</button>
+    <button class="btn" id="shuffleBtn" type="button">Shuffle</button>
+    <button class="btn" id="resetBtn" type="button">Reset order</button>
+    <span class="count" id="counter">70 cards</span>
+  </div>
+
+  <div class="deck" id="deck"></div>
+  <p class="empty hidden" id="empty">No cards match that filter.</p>
+</main>
 
 <footer class="sitefoot">
   <div class="inner">
     <p>Compiled from Rory Sutherland's <i>Alchemy: The Dark Art and Curious Science of Creating Magic in Brands, Business and Life</i> (2019) and the recurring arguments in his talks, lectures and columns. All explanations are original paraphrase written for practitioner use. The numbering is an organising device and is not his.</p>
-    <p><a href="index.html">Reference document</a> &middot; <a href="study.html">Study deck</a> &middot; <a href="assets/data/ideas.json">ideas.json</a></p>
+    <p><a class="viewtab" data-view="doc" href="#reference">Reference document</a> &middot; <a class="viewtab" data-view="study" href="#study">Study deck</a></p>
   </div>
 </footer>
 
-<script src="assets/js/site.js"></script>
-<script src="assets/js/doc.js"></script>
+<script>
+/* ==========================================================================
+   site.js: shared behavior: storage guard, theme toggle
+   ========================================================================== */
+
+/* localStorage is unavailable in some embedded contexts and in private mode.
+   Every call goes through this guard so the pages degrade to session-only. */
+window.Store = (function () {
+  var ok = false;
+  try {
+    var k = '__alchemy_probe__';
+    window.localStorage.setItem(k, '1');
+    window.localStorage.removeItem(k);
+    ok = true;
+  } catch (e) { ok = false; }
+
+  var memory = {};
+
+  return {
+    available: ok,
+    get: function (key, fallback) {
+      try {
+        var raw = ok ? window.localStorage.getItem(key) : memory[key];
+        return raw == null ? fallback : JSON.parse(raw);
+      } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      var raw = JSON.stringify(value);
+      try {
+        if (ok) { window.localStorage.setItem(key, raw); } else { memory[key] = raw; }
+      } catch (e) { memory[key] = raw; }
+    },
+    remove: function (key) {
+      try {
+        if (ok) { window.localStorage.removeItem(key); }
+      } catch (e) {}
+      delete memory[key];
+    }
+  };
+})();
+
+window.THEME_KEY = 'alchemy:theme';
+
+(function () {
+  function apply(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute('content', theme === 'dark' ? '#131210' : '#FBFAF8'); }
+  }
+
+  function current() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      apply(next);
+      window.Store.set(window.THEME_KEY, next);
+      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  });
+})();
+
+/* ==========================================================================
+   doc.js: reference document: mobile index, scrollspy, index filter
+   ========================================================================== */
+
+(function () {
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var toggle = document.getElementById('indexToggle');
+
+  function closeIndex() {
+    sidebar.classList.remove('open');
+    scrim.classList.remove('show');
+    if (toggle) { toggle.setAttribute('aria-expanded', 'false'); }
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = sidebar.classList.toggle('open');
+      scrim.classList.toggle('show', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+  if (scrim) { scrim.addEventListener('click', closeIndex); }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { closeIndex(); }
+  });
+  sidebar.addEventListener('click', function (ev) {
+    if (ev.target.closest('a') && window.innerWidth <= 880) { closeIndex(); }
+  });
+
+  /* ---------- scrollspy ---------- */
+  var items = [].slice.call(document.querySelectorAll('.nav-item'));
+  var map = {};
+  items.forEach(function (a) { map[a.dataset.target] = a; });
+  var current = null;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var link = map[entry.target.id];
+      if (!link || link === current) return;
+      if (current) { current.classList.remove('active'); }
+      link.classList.add('active');
+      current = link;
+      var box = link.getBoundingClientRect();
+      if (box.top < 90 || box.bottom > window.innerHeight - 90) {
+        link.scrollIntoView({ block: 'center' });
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  document.querySelectorAll('.idea').forEach(function (el) { observer.observe(el); });
+
+  /* ---------- index filter ---------- */
+  var input = document.getElementById('filter');
+  var count = document.getElementById('filterCount');
+  var total = items.length;
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (a) {
+      var hit = !q || a.textContent.toLowerCase().indexOf(q) > -1;
+      a.parentElement.classList.toggle('hidden', !hit);
+      if (hit) { shown++; }
+    });
+    document.querySelectorAll('.nav-group').forEach(function (group) {
+      group.classList.toggle('hidden', !group.querySelector('li:not(.hidden)'));
+    });
+    count.textContent = q ? shown + ' of ' + total + ' shown' : total + ' ideas';
+  });
+})();
+
+
+/* ==========================================================================
+   Study deck. Cards are built from the reference document already in the
+   page, so the content exists in exactly one place.
+   ========================================================================== */
+(function () {
+  var ORDER_KEY = 'alchemy:order';
+  var MARK_KEY = 'alchemy:bookmarks';
+
+  var deck = document.getElementById('deck');
+  var empty = document.getElementById('empty');
+  var search = document.getElementById('search');
+  var sectionFilter = document.getElementById('sectionFilter');
+  var onlyMarked = document.getElementById('onlyMarked');
+  var shuffleBtn = document.getElementById('shuffleBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var flipAllBtn = document.getElementById('flipAllBtn');
+  var counter = document.getElementById('counter');
+  if (!deck) return;
+
+  function text(node) { return node ? node.textContent.trim() : ''; }
+
+  var IDEAS = [].slice.call(document.querySelectorAll('.idea')).map(function (el) {
+    var blocks = el.querySelectorAll('.idea-block p');
+    return {
+      n: Number(el.dataset.n),
+      roman: el.dataset.roman,
+      section: el.dataset.section,
+      sectionId: el.dataset.sectionId,
+      title: text(el.querySelector('.idea-title')),
+      essence: text(el.querySelector('.idea-essence')),
+      meaning: text(blocks[0]),
+      practice: text(blocks[1]),
+      def: text(el.querySelector('.move-default p')),
+      alchemy: text(el.querySelector('.move-alchemy p'))
+    };
+  });
+
+  var byId = {};
+  IDEAS.forEach(function (idea) { byId[idea.n] = idea; });
+
+  var marks = window.Store.get(MARK_KEY, []) || [];
+  var markSet = {};
+  marks.forEach(function (n) { markSet[n] = true; });
+
+  function defaultOrder() { return IDEAS.map(function (i) { return i.n; }); }
+
+  function loadOrder() {
+    var saved = window.Store.get(ORDER_KEY, null);
+    if (!Array.isArray(saved)) return defaultOrder();
+    var seen = {};
+    var order = saved.filter(function (n) {
+      if (!byId[n] || seen[n]) return false;
+      seen[n] = true;
+      return true;
+    });
+    defaultOrder().forEach(function (n) { if (!seen[n]) order.push(n); });
+    return order;
+  }
+
+  function saveOrder() {
+    window.Store.set(ORDER_KEY, [].slice.call(deck.querySelectorAll('.card')).map(function (c) {
+      return Number(c.dataset.n);
+    }));
+  }
+
+  var ICON_BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+  var ICON_HANDLE = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    [6, 12, 18].map(function (y) {
+      return '<circle cx="9" cy="' + y + '" r="1.1" fill="currentColor" stroke="none"/>' +
+             '<circle cx="15" cy="' + y + '" r="1.1" fill="currentColor" stroke="none"/>';
+    }).join('') + '</svg>';
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function cardHTML(idea) {
+    return '' +
+      '<article class="card' + (markSet[idea.n] ? ' marked' : '') + '" data-n="' + idea.n +
+        '" data-section="' + esc(idea.sectionId) + '">' +
+        '<div class="card-inner">' +
+          '<div class="face face-front">' +
+            '<div class="card-top">' +
+              '<span class="card-num">' + pad(idea.n) + '</span>' +
+              '<span class="card-sec">' + esc(idea.roman) + ' &middot; ' + esc(idea.section) + '</span>' +
+              '<span class="card-tools">' +
+                '<button class="tool bookmark" type="button" aria-pressed="' + (markSet[idea.n] ? 'true' : 'false') +
+                  '" aria-label="Bookmark idea ' + idea.n + '" title="Bookmark">' + ICON_BOOKMARK + '</button>' +
+                '<button class="tool handle" type="button" aria-label="Reorder idea ' + idea.n +
+                  '. Use left and right arrow keys to move." title="Drag to reorder">' + ICON_HANDLE + '</button>' +
+              '</span>' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<h2 class="card-title">' + esc(idea.title) + '</h2>' +
+              '<p class="card-essence">' + esc(idea.essence) + '</p>' +
+            '</div>' +
+            '<div class="card-foot">' +
+              '<button class="flipbtn" type="button" data-flip>Show detail</button>' +
+              '<span class="card-hint">Front</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="face face-back">' +
+            '<div class="card-top">' +
+              '<span class="card-num">' + pad(idea.n) + '</span>' +
+              '<span class="card-sec">' + esc(idea.title) + '</span>' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<div class="card-block"><span class="label">What it means</span><p>' + esc(idea.meaning) + '</p></div>' +
+              '<div class="card-block"><span class="label">How it is used</span><p>' + esc(idea.practice) + '</p></div>' +
+              '<div class="card-moves">' +
+                '<div class="card-move"><span class="label">Default</span><p>' + esc(idea.def) + '</p></div>' +
+                '<div class="card-move alt"><span class="label">Alchemical</span><p>' + esc(idea.alchemy) + '</p></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-foot">' +
+              '<button class="flipbtn" type="button" data-flip>Back to front</button>' +
+              '<span class="card-hint">Detail</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function render() {
+    deck.innerHTML = loadOrder().map(function (n) { return cardHTML(byId[n]); }).join('');
+  }
+
+  function applyFilters() {
+    var q = search.value.trim().toLowerCase();
+    var sec = sectionFilter.value;
+    var only = onlyMarked.classList.contains('on');
+    var shown = 0;
+
+    [].slice.call(deck.querySelectorAll('.card')).forEach(function (card) {
+      var idea = byId[card.dataset.n];
+      var hay = (idea.title + ' ' + idea.essence + ' ' + idea.meaning + ' ' + idea.practice + ' ' +
+                 idea.def + ' ' + idea.alchemy + ' ' + idea.section).toLowerCase();
+      var hit = (!q || hay.indexOf(q) > -1) &&
+                (!sec || card.dataset.section === sec) &&
+                (!only || markSet[idea.n]);
+      card.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    });
+
+    empty.classList.toggle('hidden', shown > 0);
+    counter.textContent = (shown === IDEAS.length ? IDEAS.length + ' cards' : shown + ' of ' + IDEAS.length + ' cards') +
+                          ' \u00b7 ' + marks.length + ' bookmarked';
+  }
+
+  deck.addEventListener('click', function (ev) {
+    var flip = ev.target.closest('[data-flip]');
+    if (flip) { flip.closest('.card').classList.toggle('flipped'); return; }
+
+    var mark = ev.target.closest('.bookmark');
+    if (!mark) return;
+    var card = mark.closest('.card');
+    var n = Number(card.dataset.n);
+    if (markSet[n]) {
+      delete markSet[n];
+      marks = marks.filter(function (x) { return x !== n; });
+    } else {
+      markSet[n] = true;
+      marks.push(n);
+    }
+    card.classList.toggle('marked', !!markSet[n]);
+    card.querySelectorAll('.bookmark').forEach(function (b) {
+      b.setAttribute('aria-pressed', markSet[n] ? 'true' : 'false');
+    });
+    window.Store.set(MARK_KEY, marks);
+    applyFilters();
+  });
+
+  /* pointer based reordering: mouse, pen and touch alike */
+  var dragged = null;
+
+  function visibleCards() { return [].slice.call(deck.querySelectorAll('.card:not(.hidden)')); }
+
+  function endDrag() {
+    if (!dragged) return;
+    dragged.classList.remove('dragging');
+    deck.querySelectorAll('.over').forEach(function (c) { c.classList.remove('over'); });
+    dragged = null;
+    saveOrder();
+  }
+
+  deck.addEventListener('pointerdown', function (ev) {
+    var handle = ev.target.closest('.handle');
+    if (!handle) return;
+    ev.preventDefault();
+    dragged = handle.closest('.card');
+    dragged.classList.add('dragging');
+    try { handle.setPointerCapture(ev.pointerId); } catch (err) {}
+  });
+
+  deck.addEventListener('pointermove', function (ev) {
+    if (!dragged) return;
+    ev.preventDefault();
+    var el = document.elementFromPoint(ev.clientX, ev.clientY);
+    var target = el && el.closest ? el.closest('.card') : null;
+    if (!target || target === dragged || target.classList.contains('hidden')) return;
+    deck.querySelectorAll('.over').forEach(function (c) { c.classList.remove('over'); });
+    target.classList.add('over');
+    var box = target.getBoundingClientRect();
+    deck.insertBefore(dragged, (ev.clientY - box.top) > box.height / 2 ? target.nextSibling : target);
+  });
+
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+
+  deck.addEventListener('keydown', function (ev) {
+    var handle = ev.target.closest('.handle');
+    if (!handle || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
+    ev.preventDefault();
+    var card = handle.closest('.card');
+    var list = visibleCards();
+    var i = list.indexOf(card);
+    if (ev.key === 'ArrowLeft' && i > 0) {
+      deck.insertBefore(card, list[i - 1]);
+    } else if (ev.key === 'ArrowRight' && i < list.length - 1) {
+      deck.insertBefore(card, list[i + 1].nextSibling);
+    } else { return; }
+    saveOrder();
+    card.querySelector('.handle').focus();
+  });
+
+  search.addEventListener('input', applyFilters);
+  sectionFilter.addEventListener('change', applyFilters);
+
+  onlyMarked.addEventListener('click', function () {
+    var on = onlyMarked.classList.toggle('on');
+    onlyMarked.setAttribute('aria-pressed', String(on));
+    applyFilters();
+  });
+
+  shuffleBtn.addEventListener('click', function () {
+    var cards = [].slice.call(deck.querySelectorAll('.card'));
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+    }
+    cards.forEach(function (c) { c.classList.remove('flipped'); deck.appendChild(c); });
+    saveOrder();
+    applyFilters();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    window.Store.remove(ORDER_KEY);
+    render();
+    applyFilters();
+  });
+
+  flipAllBtn.addEventListener('click', function () {
+    var cards = visibleCards();
+    var anyFront = cards.some(function (c) { return !c.classList.contains('flipped'); });
+    cards.forEach(function (c) { c.classList.toggle('flipped', anyFront); });
+    flipAllBtn.textContent = anyFront ? 'Hide all detail' : 'Show all detail';
+  });
+
+  (function buildSectionOptions() {
+    var seen = {};
+    IDEAS.forEach(function (idea) {
+      if (seen[idea.sectionId]) return;
+      seen[idea.sectionId] = true;
+      var opt = document.createElement('option');
+      opt.value = idea.sectionId;
+      opt.textContent = idea.roman + '. ' + idea.section;
+      sectionFilter.appendChild(opt);
+    });
+  })();
+
+  render();
+  applyFilters();
+
+  if (!window.Store.available) {
+    var note = document.getElementById('storeNote');
+    if (note) {
+      note.textContent = ' Storage is blocked in this browser context, so your order and bookmarks reset when the page closes.';
+    }
+  }
+})();
+
+
+/* ==========================================================================
+   View router. #study opens the deck, #reference or any #idea-n opens the
+   document. History and deep links both work from a single file.
+   ========================================================================== */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.viewtab'));
+
+  function setView(view, push) {
+    document.body.dataset.view = view;
+    tabs.forEach(function (t) {
+      if (t.dataset.view === view) {
+        t.setAttribute('aria-current', 'page');
+      } else {
+        t.removeAttribute('aria-current');
+      }
+    });
+    if (push && location.hash !== '#' + view) {
+      history.replaceState(null, '', '#' + view);
+    }
+  }
+
+  function routeFromHash(scroll) {
+    var hash = location.hash.replace('#', '');
+    if (hash === 'study') { setView('study'); window.scrollTo(0, 0); return; }
+    setView('doc');
+    if (!hash || hash === 'reference') return;
+    var target = document.getElementById(hash);
+    if (target && scroll) { target.scrollIntoView(); }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      setView(tab.dataset.view, true);
+      window.scrollTo(0, 0);
+    });
+  });
+
+  window.addEventListener('hashchange', function () { routeFromHash(true); });
+  routeFromHash(true);
+})();
+
+</script>
 </body>
 </html>
